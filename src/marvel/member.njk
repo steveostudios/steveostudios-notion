@@ -69,7 +69,7 @@ eleventyComputed:
           <th scope="col" class="marvel-member__badge-col" title="{{ member.name }}'s top and bottom three">Mine</th>
           <th scope="col" class="marvel-member__badge-col" title="The family's all-time favourite and least favourite">Family</th>
           <th scope="col" data-key="title"><button type="button">Movie</button></th>
-          <th scope="col" data-key="year" data-type="number"><button type="button">Year</button></th>
+          <th scope="col" data-key="year" data-type="number" title="Sorts by release order, not just year"><button type="button">Year</button></th>
           <th scope="col" data-key="watched" data-type="text" aria-sort="descending"><button type="button">Watched</button></th>
           <th scope="col" data-key="rating" data-type="number"><button type="button">Rating</button></th>
           <th scope="col" data-key="family" data-type="number"><button type="button">Avg</button></th>
@@ -97,7 +97,7 @@ eleventyComputed:
             <td data-key="title" data-value="{{ row.title }}">
               <a href="/marvel/#movie-{{ row.slug }}">{{ row.title }}</a>
             </td>
-            <td data-key="year" data-value="{{ row.year }}">{{ row.year }}</td>
+            <td data-key="year" data-value="{{ row.order }}">{{ row.year }}</td>
             <td data-key="watched" data-value="{{ row.watchedISO }}">{{ row.watched }}</td>
             <td data-key="rating" data-value="{{ row.ratingNumber }}"{% if row.unfinished %} title="Started, never finished"{% endif %}>{{ row.rating or "&mdash;" | safe }}</td>
             <td data-key="family" data-value="{{ row.familyNumber }}">{{ row.familyScore or "&mdash;" | safe }}</td>
