@@ -933,7 +933,7 @@
     },
     {
       "id": "353aec2d-56b7-81ab-8e67-fe65a0f6967a",
-      "lastEditedTime": "2026-11-21T17:25:00.000Z",
+      "lastEditedTime": "2026-12-05T01:32:00.000Z",
       "title": "Spider-Man: Far From Home",
       "slug": "spider-man-far-from-home",
       "imdbRating": "7.4",
@@ -958,7 +958,7 @@
         "Lauren": {
           "watched": "11-20-26",
           "watchedISO": "2026-11-20",
-          "rating": ""
+          "rating": "6.8"
         },
         "Steve": {
           "watched": "10-25-26",
@@ -971,11 +971,11 @@
           "rating": "9.1"
         }
       },
-      "familyScore": "8.7"
+      "familyScore": "8.3"
     },
     {
       "id": "353aec2d-56b7-8170-9446-c23a0eab3783",
-      "lastEditedTime": "2026-11-09T02:45:00.000Z",
+      "lastEditedTime": "2026-12-05T01:33:00.000Z",
       "title": "Black Widow",
       "slug": "black-widow",
       "imdbRating": "6.6",
@@ -1000,7 +1000,7 @@
         "Lauren": {
           "watched": "11-08-26",
           "watchedISO": "2026-11-08",
-          "rating": ""
+          "rating": "6.6"
         },
         "Steve": {
           "watched": "11-08-26",
@@ -1013,11 +1013,11 @@
           "rating": "6.2"
         }
       },
-      "familyScore": "6.4"
+      "familyScore": "6.5"
     },
     {
       "id": "353aec2d-56b7-8131-a973-f92727a17a3a",
-      "lastEditedTime": "2026-11-21T17:25:00.000Z",
+      "lastEditedTime": "2026-12-05T01:29:00.000Z",
       "title": "Shang-Chi and the Legend of the Ten Rings",
       "slug": "shang-chi-and-the-legend-of-the-ten-rings",
       "imdbRating": "7.3",
@@ -1042,7 +1042,7 @@
         "Lauren": {
           "watched": "11-16-26",
           "watchedISO": "2026-11-16",
-          "rating": ""
+          "rating": "7.1"
         },
         "Steve": {
           "watched": "11-16-26",
@@ -1055,7 +1055,7 @@
           "rating": "8.3"
         }
       },
-      "familyScore": "7.7"
+      "familyScore": "7.5"
     },
     {
       "id": "353aec2d-56b7-81e9-96d5-d62efd872e41",
@@ -1101,7 +1101,7 @@
     },
     {
       "id": "353aec2d-56b7-81fd-83b0-efdad9a7a66e",
-      "lastEditedTime": "2026-08-21T20:12:00.000Z",
+      "lastEditedTime": "2026-12-05T01:34:00.000Z",
       "title": "Spider-Man: No Way Home",
       "slug": "spider-man-no-way-home",
       "imdbRating": "8.2",
@@ -1143,7 +1143,7 @@
     },
     {
       "id": "353aec2d-56b7-8187-9a71-f4fb26c46ecd",
-      "lastEditedTime": "2026-08-21T20:12:00.000Z",
+      "lastEditedTime": "2026-12-05T01:34:00.000Z",
       "title": "Doctor Strange in the Multiverse of Madness",
       "slug": "doctor-strange-in-the-multiverse-of-madness",
       "imdbRating": "6.9",
@@ -1156,32 +1156,32 @@
       "order": 28,
       "reviews": {
         "Elliot": {
-          "watched": "",
-          "watchedISO": "",
-          "rating": ""
+          "watched": "12-04-26",
+          "watchedISO": "2026-12-04",
+          "rating": "3"
         },
         "Levi": {
-          "watched": "",
-          "watchedISO": "",
+          "watched": "12-04-26",
+          "watchedISO": "2026-12-04",
           "rating": ""
         },
         "Lauren": {
-          "watched": "",
-          "watchedISO": "",
-          "rating": ""
+          "watched": "12-04-26",
+          "watchedISO": "2026-12-04",
+          "rating": "4.2"
         },
         "Steve": {
-          "watched": "",
-          "watchedISO": "",
-          "rating": ""
+          "watched": "12-04-26",
+          "watchedISO": "2026-12-04",
+          "rating": "6"
         },
         "Oliver": {
-          "watched": "",
-          "watchedISO": "",
-          "rating": ""
+          "watched": "12-04-26",
+          "watchedISO": "2026-12-04",
+          "rating": "2"
         }
       },
-      "familyScore": null
+      "familyScore": "3.8"
     },
     {
       "id": "353aec2d-56b7-81b8-aa6f-df6b0ded60b3",
