@@ -1,7 +1,7 @@
 [
   {
     "id": "42faec2d-56b7-806f-b822-c5d7d256db70",
-    "lastEditedTime": "2026-12-07T15:01:00.000Z",
+    "lastEditedTime": "2026-12-08T11:49:00.000Z",
     "title": "The Return of the King",
     "subtitle": "",
     "slug": "the-return-of-the-king",
@@ -13,10 +13,10 @@
       }
     ],
     "pageTotal": 490,
-    "pagesRead": 40,
+    "pagesRead": 64,
     "minutesTotal": null,
     "miniutesRead": null,
-    "progress": 0.081632653061,
+    "progress": 0.130612244898,
     "format": "PAPERBACK",
     "dateStart": "2026-11-30",
     "dateFinish": null,
@@ -970,7 +970,7 @@
   },
   {
     "id": "387aec2d-56b7-8019-886a-ed490fd48aaa",
-    "lastEditedTime": "2026-12-07T14:09:00.000Z",
+    "lastEditedTime": "2026-12-08T14:49:00.000Z",
     "title": "A Shepherd Looks at Psalm 23",
     "subtitle": "",
     "slug": "a-shepherd-looks-at-psalm-23",
@@ -982,10 +982,10 @@
       }
     ],
     "pageTotal": 173,
-    "pagesRead": 41,
+    "pagesRead": 68,
     "minutesTotal": null,
     "miniutesRead": null,
-    "progress": 0.236994219653,
+    "progress": 0.393063583815,
     "format": "PAPERBACK",
     "dateStart": "2026-12-04",
     "dateFinish": null,
@@ -1619,7 +1619,7 @@
   },
   {
     "id": "34faec2d-56b7-809a-b230-dc3c2a2b2be6",
-    "lastEditedTime": "2026-12-07T14:50:00.000Z",
+    "lastEditedTime": "2026-12-08T21:24:00.000Z",
     "title": "Scrolling Ourselves to Death",
     "subtitle": "Reclaiming Life in a Digital Age",
     "slug": "scrolling-ourselves-to-death",
@@ -1636,10 +1636,10 @@
       }
     ],
     "pageTotal": 243,
-    "pagesRead": 76,
+    "pagesRead": 104,
     "minutesTotal": null,
     "miniutesRead": null,
-    "progress": 0.312757201646,
+    "progress": 0.427983539095,
     "format": "PAPERBACK",
     "dateStart": "2026-11-24",
     "dateFinish": null,
