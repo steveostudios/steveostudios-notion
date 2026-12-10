@@ -1,7 +1,7 @@
 [
   {
     "id": "42faec2d-56b7-806f-b822-c5d7d256db70",
-    "lastEditedTime": "2026-12-08T11:49:00.000Z",
+    "lastEditedTime": "2026-12-09T05:27:00.000Z",
     "title": "The Return of the King",
     "subtitle": "",
     "slug": "the-return-of-the-king",
@@ -13,10 +13,10 @@
       }
     ],
     "pageTotal": 490,
-    "pagesRead": 64,
+    "pagesRead": 78,
     "minutesTotal": null,
     "miniutesRead": null,
-    "progress": 0.130612244898,
+    "progress": 0.159183673469,
     "format": "PAPERBACK",
     "dateStart": "2026-11-30",
     "dateFinish": null,
@@ -970,7 +970,7 @@
   },
   {
     "id": "387aec2d-56b7-8019-886a-ed490fd48aaa",
-    "lastEditedTime": "2026-12-08T14:49:00.000Z",
+    "lastEditedTime": "2026-12-09T16:27:00.000Z",
     "title": "A Shepherd Looks at Psalm 23",
     "subtitle": "",
     "slug": "a-shepherd-looks-at-psalm-23",
@@ -982,10 +982,10 @@
       }
     ],
     "pageTotal": 173,
-    "pagesRead": 68,
+    "pagesRead": 96,
     "minutesTotal": null,
     "miniutesRead": null,
-    "progress": 0.393063583815,
+    "progress": 0.554913294798,
     "format": "PAPERBACK",
     "dateStart": "2026-12-04",
     "dateFinish": null,
