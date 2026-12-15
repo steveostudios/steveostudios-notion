@@ -723,7 +723,7 @@
     },
     {
       "id": "353aec2d-56b7-8130-922f-efa750fa4e20",
-      "lastEditedTime": "2026-09-30T23:56:00.000Z",
+      "lastEditedTime": "2026-12-15T00:01:00.000Z",
       "title": "Black Panther",
       "slug": "black-panther",
       "imdbRating": "7.3",
@@ -743,7 +743,7 @@
         "Levi": {
           "watched": "09-30-26",
           "watchedISO": "2026-09-30",
-          "rating": "9.9"
+          "rating": "10"
         },
         "Lauren": {
           "watched": "09-30-26",
@@ -1101,7 +1101,7 @@
     },
     {
       "id": "353aec2d-56b7-81fd-83b0-efdad9a7a66e",
-      "lastEditedTime": "2026-12-07T19:12:00.000Z",
+      "lastEditedTime": "2026-12-15T00:00:00.000Z",
       "title": "Spider-Man: No Way Home",
       "slug": "spider-man-no-way-home",
       "imdbRating": "8.2",
@@ -1121,7 +1121,7 @@
         "Levi": {
           "watched": "11-29-26",
           "watchedISO": "2026-11-29",
-          "rating": ""
+          "rating": "9.7"
         },
         "Lauren": {
           "watched": "11-29-26",
@@ -1139,11 +1139,11 @@
           "rating": "9.2"
         }
       },
-      "familyScore": "7.9"
+      "familyScore": "8.2"
     },
     {
       "id": "353aec2d-56b7-8187-9a71-f4fb26c46ecd",
-      "lastEditedTime": "2026-12-05T01:34:00.000Z",
+      "lastEditedTime": "2026-12-15T00:01:00.000Z",
       "title": "Doctor Strange in the Multiverse of Madness",
       "slug": "doctor-strange-in-the-multiverse-of-madness",
       "imdbRating": "6.9",
@@ -1161,8 +1161,8 @@
           "rating": "3"
         },
         "Levi": {
-          "watched": "12-04-26",
-          "watchedISO": "2026-12-04",
+          "watched": "",
+          "watchedISO": "",
           "rating": ""
         },
         "Lauren": {
@@ -1185,7 +1185,7 @@
     },
     {
       "id": "353aec2d-56b7-81b8-aa6f-df6b0ded60b3",
-      "lastEditedTime": "2026-08-21T20:12:00.000Z",
+      "lastEditedTime": "2026-12-15T00:00:00.000Z",
       "title": "Thor: Love and Thunder",
       "slug": "thor-love-and-thunder",
       "imdbRating": "6.2",
@@ -1198,36 +1198,36 @@
       "order": 29,
       "reviews": {
         "Elliot": {
-          "watched": "",
-          "watchedISO": "",
-          "rating": ""
+          "watched": "12-11-26",
+          "watchedISO": "2026-12-11",
+          "rating": "6.5"
         },
         "Levi": {
-          "watched": "",
-          "watchedISO": "",
-          "rating": ""
+          "watched": "12-11-26",
+          "watchedISO": "2026-12-11",
+          "rating": "7.4"
         },
         "Lauren": {
-          "watched": "",
-          "watchedISO": "",
+          "watched": "12-11-26",
+          "watchedISO": "2026-12-11",
           "rating": ""
         },
         "Steve": {
-          "watched": "",
-          "watchedISO": "",
+          "watched": "12-11-26",
+          "watchedISO": "2026-12-11",
           "rating": ""
         },
         "Oliver": {
-          "watched": "",
-          "watchedISO": "",
-          "rating": ""
+          "watched": "12-11-26",
+          "watchedISO": "2026-12-11",
+          "rating": "8"
         }
       },
-      "familyScore": null
+      "familyScore": "7.3"
     },
     {
       "id": "353aec2d-56b7-81e7-8dff-f2415531bd3e",
-      "lastEditedTime": "2026-08-21T20:12:00.000Z",
+      "lastEditedTime": "2026-12-15T00:00:00.000Z",
       "title": "Black Panther: Wakanda Forever",
       "slug": "black-panther-wakanda-forever",
       "imdbRating": "6.6",
@@ -1240,28 +1240,28 @@
       "order": 30,
       "reviews": {
         "Elliot": {
-          "watched": "",
-          "watchedISO": "",
+          "watched": "12-14-26",
+          "watchedISO": "2026-12-14",
           "rating": ""
         },
         "Levi": {
-          "watched": "",
-          "watchedISO": "",
+          "watched": "12-14-26",
+          "watchedISO": "2026-12-14",
           "rating": ""
         },
         "Lauren": {
-          "watched": "",
-          "watchedISO": "",
+          "watched": "12-14-26",
+          "watchedISO": "2026-12-14",
           "rating": ""
         },
         "Steve": {
-          "watched": "",
-          "watchedISO": "",
+          "watched": "12-14-26",
+          "watchedISO": "2026-12-14",
           "rating": ""
         },
         "Oliver": {
-          "watched": "",
-          "watchedISO": "",
+          "watched": "12-14-26",
+          "watchedISO": "2026-12-14",
           "rating": ""
         }
       },
@@ -1706,16 +1706,16 @@
       ],
       "Levi": [
         {
+          "title": "Black Panther",
+          "rating": "10"
+        },
+        {
           "title": "Captain America: Civil War",
           "rating": "10"
         },
         {
           "title": "Spider-Man: Homecoming",
           "rating": "10"
-        },
-        {
-          "title": "Black Panther",
-          "rating": "9.9"
         }
       ]
     },
