@@ -9,7 +9,7 @@
   "movies": [
     {
       "id": "353aec2d-56b7-816c-8c93-c41e68600bde",
-      "lastEditedTime": "2026-11-21T17:24:00.000Z",
+      "lastEditedTime": "2026-12-29T16:03:00.000Z",
       "title": "Iron Man",
       "slug": "iron-man",
       "imdbRating": "7.9",
@@ -24,30 +24,35 @@
         "Elliot": {
           "watched": "04-24-26",
           "watchedISO": "2026-04-24",
-          "rating": "10"
+          "rating": "10",
+          "skipped": true
         },
         "Levi": {
           "watched": "04-24-26",
           "watchedISO": "2026-04-24",
-          "rating": "9.6"
+          "rating": "9.6",
+          "skipped": true
         },
         "Lauren": {
           "watched": "04-24-26",
           "watchedISO": "2026-04-24",
-          "rating": "7"
+          "rating": "7",
+          "skipped": true
         },
         "Steve": {
           "watched": "04-24-26",
           "watchedISO": "2026-04-24",
-          "rating": "8"
+          "rating": "8",
+          "skipped": true
         },
         "Oliver": {
           "watched": "04-24-26",
           "watchedISO": "2026-04-24",
-          "rating": "7.5"
+          "rating": "7.5",
+          "skipped": true
         }
       },
-      "familyScore": "8.4"
+      "familyScore": null
     },
     {
       "id": "353aec2d-56b7-81cc-a603-f78490f837a5",
@@ -1059,7 +1064,7 @@
     },
     {
       "id": "353aec2d-56b7-81e9-96d5-d62efd872e41",
-      "lastEditedTime": "2026-08-21T20:12:00.000Z",
+      "lastEditedTime": "2026-12-29T16:04:00.000Z",
       "title": "Eternals",
       "slug": "eternals",
       "imdbRating": "6.3",
@@ -1074,27 +1079,32 @@
         "Elliot": {
           "watched": "",
           "watchedISO": "",
-          "rating": ""
+          "rating": "",
+          "skipped": true
         },
         "Levi": {
           "watched": "",
           "watchedISO": "",
-          "rating": ""
+          "rating": "",
+          "skipped": true
         },
         "Lauren": {
           "watched": "",
           "watchedISO": "",
-          "rating": ""
+          "rating": "",
+          "skipped": true
         },
         "Steve": {
           "watched": "",
           "watchedISO": "",
-          "rating": ""
+          "rating": "",
+          "skipped": true
         },
         "Oliver": {
           "watched": "",
           "watchedISO": "",
-          "rating": ""
+          "rating": "",
+          "skipped": true
         }
       },
       "familyScore": null
@@ -1143,7 +1153,7 @@
     },
     {
       "id": "353aec2d-56b7-8187-9a71-f4fb26c46ecd",
-      "lastEditedTime": "2026-12-15T00:01:00.000Z",
+      "lastEditedTime": "2026-12-29T16:04:00.000Z",
       "title": "Doctor Strange in the Multiverse of Madness",
       "slug": "doctor-strange-in-the-multiverse-of-madness",
       "imdbRating": "6.9",
@@ -1163,7 +1173,8 @@
         "Levi": {
           "watched": "",
           "watchedISO": "",
-          "rating": ""
+          "rating": "",
+          "skipped": true
         },
         "Lauren": {
           "watched": "12-04-26",
@@ -1678,16 +1689,16 @@
       ],
       "Elliot": [
         {
-          "title": "Iron Man",
-          "rating": "10"
-        },
-        {
           "title": "Captain America: Civil War",
           "rating": "9.5"
         },
         {
           "title": "Captain America: The Winter Soldier",
           "rating": "9.3"
+        },
+        {
+          "title": "Spider-Man: Far From Home",
+          "rating": "9.2"
         }
       ],
       "Oliver": [
@@ -1723,7 +1734,7 @@
       "title": "Captain America: Civil War",
       "rating": "8.7"
     },
-    "nextMovieSlug": "eternals",
-    "nextMovieTitle": "Eternals"
+    "nextMovieSlug": "ant-man-and-the-wasp-quantumania",
+    "nextMovieTitle": "Ant-Man and the Wasp: Quantumania"
   }
 }
