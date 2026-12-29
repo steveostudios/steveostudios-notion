@@ -38,7 +38,14 @@ frontend; backend edits require restarting the dev server.
   Percentages convert to the nearest whole page/minute using the saved total;
   time left is subtracted from the total duration. Use original book duration,
   not time adjusted for playback speed. Start supports the same progress methods.
-  Known totals are read-only; missing totals can be entered in Read.
+  Known progress totals are read-only; missing totals can be entered in Read.
+  Audiobooks also have a separate print-edition page total, entered during New
+  or added/corrected in Read. ISBN lookup pages stay in the page field when
+  switching to Audio; enter the duration separately. With both totals present,
+  Start/Read save proportional Pages Read (rounded to the nearest page), and
+  Finish credits the full page total as well as the full duration. Without a
+  page total, listening progress still saves but no page credit is calculated.
+  Existing books receive page credit on their next progress save.
 - **Finish:** choose the required finish date and 1–5 rating. One Notion update
   sets finish date, completed position and rating using the saved total. There
   are no page/time fields. If the total is missing, add it in Read first.

@@ -259,3 +259,44 @@ test('Finish hides position fields, requires rating and date, and cannot invent 
   assert.match($('dialog-error').textContent, /missing total/);
   assert.equal(requests.some(r => r.action === 'finish'), false);
 });
+
+test('changing a lookup to audio keeps its page count separate from duration', async t => {
+  const requests = [];
+  const ui = setup(async input => {
+    requests.push(input);
+    if (input.action === 'list') return { body: { books: [] } };
+    if (input.action === 'lookup') return { body: { books: [{ title: 'Audio book', authors: 'Writer', total: 320, format: 'PAPERBACK' }], warnings: [], duplicates: [] } };
+    return { body: { ok: true, book: { title: 'Audio book' } } };
+  }); t.after(() => ui.dom.window.close());
+  const { $, w, submit } = ui;
+  await until(() => $('list-count').textContent === '0 books');
+  w.document.querySelector('[data-action="new"]').click(); $('query').value = 'Audio book'; submit($('lookup-form'));
+  await until(() => !$('new-form').hidden);
+  const form = $('new-form'); form.elements.format.value = 'AUDIO'; form.elements.format.dispatchEvent(new w.Event('input', { bubbles: true }));
+  assert.equal(form.elements.total.value, '320'); assert.equal($('new-minutes-label').hidden, false);
+  form.elements.minutesTotal.value = '10:00'; submit(form);
+  await until(() => requests.some(r => r.action === 'create'));
+  const write = requests.find(r => r.action === 'create');
+  assert.equal(write.total, 600); assert.equal(write.pageTotal, 320);
+  await until(() => !form.querySelector('[type=submit]').disabled);
+});
+
+test('audio Read can add print pages and previews proportional page credit', async t => {
+  const requests = [];
+  const ui = setup(async input => { requests.push(input); return { body: input.action === 'list' ? { books: [{ ...existing, format: 'AUDIO', total: 600, pageTotal: null }] } : { ok: true } }; });
+  t.after(() => ui.dom.window.close());
+  const { $, w, submit } = ui;
+  await until(() => $('book-list').querySelector('button')); $('book-list').querySelector('button').click();
+  const form = $('update-form');
+  assert.equal($('audio-pages-label').hidden, false); assert.equal(form.elements.pageTotal.readOnly, false);
+  form.elements.pageTotal.value = '320'; form.elements.progressMode.value = 'percent'; form.elements.position.value = '50';
+  form.elements.position.dispatchEvent(new w.Event('input', { bubbles: true }));
+  assert.equal($('progress-position').textContent, '300 / 600 minutes · 160 / 320 pages');
+  submit(form); await until(() => requests.some(r => r.action === 'read'));
+  const write = requests.find(r => r.action === 'read'); assert.equal(write.pageTotal, 320); assert.equal(write.position, 300);
+  await until(() => !$('save-update').disabled);
+  w.document.querySelector('[data-action="start"]').click(); await until(() => $('book-list').querySelector('button')); $('book-list').querySelector('button').click();
+  assert.equal(form.elements.pageTotal.readOnly, true);
+  $('close-dialog').click(); w.document.querySelector('[data-action="finish"]').click(); await until(() => $('book-list').querySelector('button')); $('book-list').querySelector('button').click();
+  assert.equal($('audio-pages-label').hidden, true);
+});

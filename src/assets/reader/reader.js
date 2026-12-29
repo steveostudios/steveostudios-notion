@@ -87,16 +87,16 @@
   function updatePreview() {
     const form = $('new-form'); const img = $('new-cover-preview'); const url = form.elements.cover.value;
     img.hidden = !url; if (url.startsWith('https://')) { img.src = url; img.referrerPolicy = 'no-referrer'; } else img.hidden = true;
-    $('new-total-label').querySelector('span').textContent = form.elements.format.value === 'AUDIO' ? 'Total minutes (or hours:minutes)' : 'Total pages';
+    $('new-minutes-label').hidden = form.elements.format.value !== 'AUDIO';
   }
   function saveDraft() {
     const form = $('new-form');
-    const draft = Object.fromEntries(new FormData(form)); draft.own = form.elements.own.checked; draft.fiction = form.elements.fiction.checked;
+    const draft = Object.fromEntries(new FormData(form)); draft.version = 2; draft.own = form.elements.own.checked; draft.fiction = form.elements.fiction.checked;
     try { localStorage.setItem('reader-new-draft', JSON.stringify(draft)); } catch {}
   }
   function editNew(book = {}) {
     const form = $('new-form'); form.hidden = false; form.reset();
-    for (const name of ['title', 'authors', 'publishers', 'isbn', 'total', 'cover', 'format']) form.elements[name].value = book[name] ?? (name === 'format' ? 'PAPERBACK' : '');
+    for (const name of ['title', 'authors', 'publishers', 'isbn', 'total', 'minutesTotal', 'cover', 'format']) form.elements[name].value = book[name] ?? (name === 'format' ? 'PAPERBACK' : '');
     form.elements.own.checked = book.own !== false; form.elements.fiction.checked = book.fiction === true;
     $('lookup-results').replaceChildren(); $('lookup-results').hidden = true;
     updatePreview(); saveDraft(); form.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -188,6 +188,8 @@
     $('book-progress').value = percent ?? 0;
     $('book-progress').setAttribute('aria-valuetext', percent == null ? 'Progress unavailable' : `${percent}%`);
     $('progress-position').textContent = known ? `${current} / ${total} ${audio ? 'minutes' : 'pages'}` : 'Total or position not entered';
+    const pages = Number(form.elements.pageTotal.value);
+    if (audio && known && pages > 0) $('progress-position').textContent += ` · ${Math.round(pages * current / total)} / ${pages} pages`;
   }
   function openBook(book) {
     if (state.saving) return;
@@ -212,6 +214,9 @@
     form.elements.progressMode.querySelector('[value=remaining]').disabled = !audio;
     form.elements.total.inputMode = audio ? 'text' : 'numeric';
     form.elements.rating.required = action === 'finish';
+    $('audio-pages-label').hidden = !audio || action === 'finish';
+    form.elements.pageTotal.value = book.pageTotal ?? '';
+    form.elements.pageTotal.readOnly = action !== 'read';
     form.elements.total.placeholder = form.elements.total.readOnly ? 'Not set' : audio ? 'Minutes or h:mm' : 'Enter total';
     $('rating-label').hidden = action !== 'finish';
     $('save-update').textContent = { start: 'Start reading', read: 'Save progress', finish: 'Finish & save rating' }[action];
@@ -253,7 +258,7 @@
   });
   $('new-form').addEventListener('submit', event => {
     event.preventDefault(); const form = event.currentTarget; let input;
-    try { input = { ...Object.fromEntries(new FormData(form)), own: form.elements.own.checked, fiction: form.elements.fiction.checked, total: position(form.elements.total.value, form.elements.format.value === 'AUDIO') }; }
+    try { input = { ...Object.fromEntries(new FormData(form)), own: form.elements.own.checked, fiction: form.elements.fiction.checked, total: position(form.elements.format.value === 'AUDIO' ? form.elements.minutesTotal.value : form.elements.total.value, form.elements.format.value === 'AUDIO'), ...(form.elements.format.value === 'AUDIO' ? { pageTotal: position(form.elements.total.value, false) } : {}) }; }
     catch (error) { notice(error.message, true); return; }
     busy(form, async () => {
       try {
@@ -282,6 +287,7 @@
       if (action === 'finish' && !(book.total > 0)) throw new Error('Add the missing total in Read before finishing this book.');
       if (action === 'finish' && (!form.elements.rating.value || !form.elements.date.value)) throw new Error('Choose a rating and finish date.');
       input = { id: book.id, edited: book.edited, date: form.elements.date.value, position: action === 'finish' ? book.total : currentPosition(), rating: form.elements.rating.value };
+      if (action === 'read' && book.format === 'AUDIO' && form.elements.pageTotal.value !== String(book.pageTotal ?? '')) input.pageTotal = position(form.elements.pageTotal.value, false);
       if (action === 'read' && !form.elements.total.readOnly) input.total = position(form.elements.total.value, book.format === 'AUDIO');
     } catch (error) { $('dialog-error').textContent = error.message; $('dialog-error').hidden = false; return; }
     busy(form, async () => {
@@ -299,6 +305,6 @@
   (async () => {
     try { await api('session'); loggedIn(true); await navigate('read'); }
     catch (error) { if (error.status !== 401) notice(error.message, true); }
-    try { const draft = JSON.parse(localStorage.getItem('reader-new-draft') || 'null'); if (draft) { const form = $('new-form'); for (const name of ['title','authors','publishers','isbn','total','cover','format']) if (draft[name] != null) form.elements[name].value = draft[name]; form.elements.own.checked = draft.own !== false; form.elements.fiction.checked = draft.fiction === true; form.hidden = false; updatePreview(); } } catch {}
+    try { const draft = JSON.parse(localStorage.getItem('reader-new-draft') || 'null'); if (draft) { if (draft.format === 'AUDIO' && draft.version !== 2) { draft.minutesTotal = draft.total; draft.total = ''; } const form = $('new-form'); for (const name of ['title','authors','publishers','isbn','total','minutesTotal','cover','format']) if (draft[name] != null) form.elements[name].value = draft[name]; form.elements.own.checked = draft.own !== false; form.elements.fiction.checked = draft.fiction === true; form.hidden = false; updatePreview(); } } catch {}
   })();
 })();

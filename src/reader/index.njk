@@ -57,6 +57,7 @@ permalink: /reader/index.html
           <label>Publisher(s)<input name="publishers" maxlength="500" placeholder="Separate publishers with semicolons"></label>
           <div class="form-grid"><label>ISBN<input name="isbn" inputmode="text" maxlength="30" placeholder="Optional for a manual entry"></label><label>Format<select name="format"><option value="PAPERBACK">Paperback</option><option value="HARDCOVER">Hardcover</option><option value="EBOOK">E-book</option><option value="AUDIO">Audiobook</option></select></label></div>
           <label id="new-total-label"><span>Total pages</span><input name="total" inputmode="numeric" placeholder="Optional if unknown"></label>
+          <label id="new-minutes-label" hidden>Total minutes<input name="minutesTotal" inputmode="text" placeholder="Minutes or h:mm"></label>
           <label>Cover image URL<input name="cover" type="url" placeholder="https://…" maxlength="2000"></label>
           <div class="checks"><label><input type="checkbox" name="own" checked>I own this book</label><label><input type="checkbox" name="fiction">Fiction</label></div>
           <button type="submit">Add book</button>
@@ -88,6 +89,7 @@ permalink: /reader/index.html
       <label id="position-label"><span>Current page</span><input name="position" inputmode="numeric" required></label>
       <label id="total-label"><span>Total pages</span><input name="total" inputmode="numeric"></label>
       </div>
+      <label id="audio-pages-label" hidden>Total pages<input name="pageTotal" inputmode="numeric" placeholder="Print edition page count"></label>
       <label id="rating-label">Your rating<select name="rating"><option value="">Choose rating</option><option value="1">★ · 1</option><option value="2">★★ · 2</option><option value="3">★★★ · 3</option><option value="4">★★★★ · 4</option><option value="5">★★★★★ · 5</option></select></label>
       <button type="submit" id="save-update">Save progress</button>
       <button type="button" id="reload-book" class="secondary" hidden>Refresh this book</button>

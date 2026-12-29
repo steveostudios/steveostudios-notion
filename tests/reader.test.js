@@ -190,3 +190,31 @@ test('Google Books fallback includes publisher; title search avoids ambiguous ed
   assert.equal(result.books[0].publishers, 'Single Press');
   assert.equal(result.books[1].publishers, '');
 });
+
+test('audiobooks keep independent page and minute totals and credit pages from listening progress', () => {
+  const { properties } = createBookProperties({ ...base, format: 'AUDIO', total: 600, pageTotal: 301 });
+  assert.equal(properties['Minutes Total'].number, 600);
+  assert.equal(properties['Page Total'].number, 301);
+  assert.throws(() => createBookProperties({ ...base, format: 'AUDIO', pageTotal: -1 }));
+  const audio = { ...book, format: 'AUDIO', total: 600, pageTotal: 301 };
+  for (const [minutes, pages] of [[0, 0], [150, 75], [300, 151], [600, 301]]) {
+    const props = updateProperties('read', { position: minutes }, audio);
+    assert.equal(props['Minutes Read'].number, minutes);
+    assert.equal(props['Pages Read'].number, pages);
+    assert.equal(props['Page Total'], undefined);
+  }
+  const started = updateProperties('start', { position: 300, date: '2026-12-29', pageTotal: 999 }, { ...audio, start: '' });
+  assert.equal(started['Pages Read'].number, 151);
+  assert.equal(started['Page Total'], undefined);
+  const finished = updateProperties('finish', { date: '2026-12-29', rating: 5 }, audio);
+  assert.equal(finished['Minutes Read'].number, 600);
+  assert.equal(finished['Pages Read'].number, 301);
+  const added = updateProperties('read', { position: 300, pageTotal: 320 }, { ...audio, pageTotal: null });
+  assert.equal(added['Page Total'].number, 320);
+  assert.equal(added['Pages Read'].number, 160);
+  assert.equal(updateProperties('read', { position: 300 }, { ...audio, pageTotal: null })['Pages Read'], undefined);
+  assert.equal(updateProperties('read', { position: 300 }, { ...audio, total: null })['Pages Read'], undefined);
+  assert.equal(updateProperties('read', { position: 300, pageTotal: '' }, audio)['Pages Read'].number, null);
+  const saved = bookFromPage(page({ properties: { Format: { select: { name: 'AUDIO' } }, 'Page Total': { number: 301 }, 'Minutes Total': { number: 600 } } }));
+  assert.equal(saved.total, 600); assert.equal(saved.pageTotal, 301);
+});
