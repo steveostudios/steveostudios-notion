@@ -51,7 +51,7 @@ test('invalid reading transitions and dates cannot write', () => {
 });
 test('service enforces database ownership and freshness, then performs one update', async () => {
   let current = page(); const updates = [];
-  const service = makeBooksService({ databaseId: db, wait: async () => {}, client: { pages: { retrieve: async () => current, update: async args => { updates.push(args); return current; } } } });
+  const service = makeBooksService({ databaseId: db, wait: async () => {}, client: { pages: { retrieve: async () => current } }, writeClient: { pages: { update: async args => { updates.push(args); return current; } } } });
   await assert.rejects(service.update('read', { id, edited: 'old', position: 1 }), /changed/);
   current = page({ parent: { database_id: 'another-database' } });
   await assert.rejects(service.update('read', { id, edited: current.last_edited_time, position: 1 }), /not found/);
@@ -104,4 +104,45 @@ test('lookup caches exact ISBN metadata and allows manual entry when providers f
   await lookup('9780306406157'); assert.equal(calls, 1);
   const fallback = createLookup({ fetcher: async () => { throw new Error(); } });
   const result = await fallback('9780306406157'); assert.deepEqual(result.books, []); assert.equal(result.warnings.length, 1);
+});
+
+test('read-only connection performs every read; only explicit saves use the writer', async () => {
+  const readCalls = []; const writes = [];
+  const reader = {
+    databases: {
+      retrieve: async () => { readCalls.push('schema'); return { properties: { ISBN: { type: 'number' } } }; },
+      query: async () => { readCalls.push('query'); return { results: [], has_more: false }; },
+    },
+    pages: { retrieve: async () => { readCalls.push('page'); return page(); } },
+  };
+  const writer = { pages: {
+    create: async args => { writes.push({ type: 'create', args }); return page(); },
+    update: async args => { writes.push({ type: 'update', args }); return page(); },
+  } };
+  const service = makeBooksService({ databaseId: db, client: reader, writeClient: writer, wait: async () => {} });
+  await service.list('reading'); await service.duplicates(base.isbn);
+  assert.equal(writes.length, 0);
+  await service.create(base);
+  await service.update('read', { id, edited: page().last_edited_time, position: 50 });
+  assert.deepEqual(writes.map(w => w.type), ['create', 'update']);
+  assert.equal(writes[0].args.parent.database_id, db);
+  assert.ok(readCalls.includes('schema')); assert.ok(readCalls.includes('page'));
+});
+
+test('missing write token keeps reads available and never falls back to the read token', async () => {
+  const client = {
+    databases: {
+      retrieve: async () => ({ properties: { ISBN: { type: 'number' } } }),
+      query: async () => ({ results: [], has_more: false }),
+    },
+    pages: {
+      retrieve: async () => page(),
+      create: async () => assert.fail('Read-only client must never create'),
+      update: async () => assert.fail('Read-only client must never update'),
+    },
+  };
+  const service = makeBooksService({ databaseId: db, client, wait: async () => {} });
+  assert.deepEqual(await service.list('reading'), []);
+  await assert.rejects(service.create(base), e => e.status === 503 && /write connection/.test(e.message));
+  await assert.rejects(service.update('read', { id, edited: page().last_edited_time, position: 20 }), e => e.status === 503);
 });

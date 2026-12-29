@@ -17,7 +17,10 @@ value of `BOOKS_APP_KEY` into the sign-in screen. The browser receives an HttpOn
 session cookie, not the Notion token. Sign-in lasts 30 days. Rotating the access
 key invalidates all sessions.
 
-The server uses `NOTION_API_KEY` and `NOTION_DB_BOOKS` from your existing `.env`.
+The server uses the read-only `NOTION_API_KEY` and `NOTION_DB_BOOKS` from your
+existing `.env`. Put the separate `NOTION_BOOKS_WRITE_KEY` in `.env.reader` for
+Reader's create/update actions. `BOOKS_APP_KEY` is only the Reader sign-in key;
+it is not a Notion token. The sync command never loads `.env.reader`.
 It binds to the loopback interface only. Run `npm run build` after editing the
 frontend; backend edits require restarting the dev server.
 
@@ -48,11 +51,18 @@ No schema changes are required. The existing ISBN number property is supported;
 valid ISBN-10 values are converted to ISBN-13 before writing. A future rich-text
 ISBN property is also supported. Blank ISBNs allow manual entries.
 
-The integration needs **Read content**, **Insert content**, and **Update
-content** capabilities and access to Books. The existing integration previously
-rejected a schema update, so verify these capabilities in Notion before the first
-real save. Creating and editing real records has deliberately not been used as a
-smoke test. The app reports a clear permissions message if Notion denies a write.
+Keep the existing integration read-only. Reader uses it for lists, schema lookup,
+duplicate checks and edit validation. The existing public-site sync also keeps
+using that connection.
+
+Use a second integration with **Insert content** and **Update content** capabilities
+and access limited to the Books database for `NOTION_BOOKS_WRITE_KEY`. Only actual
+page creation and updates use this token. Missing write configuration disables
+saving without disabling browsing; there is no fallback to the read token.
+
+The app reports a permissions error if the relevant connection cannot access
+Books or perform its operation. Tests use separate fake read/write connections;
+no existing reading data is changed as an integration test.
 
 Covers are HTTPS external files in Notion for this prototype. Your normal sync
 creates local optimized copies for the public site. Direct image uploads and
@@ -72,7 +82,8 @@ Set these **server-side function environment variables** in Netlify:
 
 | Variable | Value |
 | --- | --- |
-| `NOTION_API_KEY` | Integration token with Books read/insert/update access |
+| `NOTION_API_KEY` | Existing read-only integration token |
+| `NOTION_BOOKS_WRITE_KEY` | Separate integration token with Books insert/update access |
 | `NOTION_DB_BOOKS` | Existing Books database ID |
 | `BOOKS_APP_KEY` | Random access key generated in `.env.reader` (43+ characters) |
 | `BOOKS_APP_ORIGIN` | Exact HTTPS site origin, such as `https://your-site.netlify.app`, with no path or trailing slash |
