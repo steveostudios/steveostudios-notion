@@ -70,6 +70,10 @@
 }
 
 .page.books progress[value] {
+	border: 0;
+	background-color: #eee;
+	accent-color: var(--primary-color);
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25) inset;
 	-webkit-appearance: none;
 	appearance: none;
 	border-radius: 1rem;
@@ -204,4 +208,9 @@
 	.page.book .content aside img {
 		height: initial;
 	}
+}
+
+.page.books progress[value]::-moz-progress-bar {
+	border-radius: 8px;
+	background-color: var(--primary-color);
 }
