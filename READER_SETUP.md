@@ -1,0 +1,110 @@
+# Reader prototype
+
+A private, mobile-first interface at `/reader/` over the existing Notion Books
+database. The public site remains static and uses the existing daily sync.
+Reader loads live Notion data and saves directly through a server function.
+
+## Run locally
+
+```sh
+npm install
+npm run dev:reader
+```
+
+Open **http://localhost:8787/reader/**. The first run generates a random access
+key in `.env.reader` (ignored by git, readable only by your OS account). Copy the
+value of `BOOKS_APP_KEY` into the sign-in screen. The browser receives an HttpOnly
+session cookie, not the Notion token. Sign-in lasts 30 days. Rotating the access
+key invalidates all sessions.
+
+The server uses `NOTION_API_KEY` and `NOTION_DB_BOOKS` from your existing `.env`.
+It binds to the loopback interface only. Run `npm run build` after editing the
+frontend; backend edits require restarting the dev server.
+
+## Use it
+
+- **New:** scan a back-cover ISBN barcode with the camera, decode a photo, type an
+  ISBN, or search a title/author. A single result fills the form automatically; choose among multiple matches. Correct its edition,
+  authors, format, total and cover, then confirm. No record is created by scanning
+  or selecting a result. Manual entry works without a lookup. Authors are
+  separated by semicolons because Notion multi-select options cannot use commas.
+- **Start:** pick an unstarted book (owned books first), enter a start date and
+  current position. The date defaults to the device's local day.
+- **Read:** pick a currently reading book and enter an absolute page or playback
+  position. For audio, enter minutes or `hours:minutes`.
+- **Finish:** confirm the finish date, total and optional 1–5 rating. One Notion
+  update sets finish date, completed position and rating. Known totals are
+  read-only in Read and Finish; a missing total can be entered before finishing.
+
+The new-book draft stays in this browser's local storage until saved or signed
+out. It contains book metadata only. There is no offline save queue. Network
+errors preserve the visible form; refresh before retrying an uncertain save.
+Existing ISBNs block a second creation. This prototype does not create another
+copy of the same edition; use a different edition ISBN or the existing record.
+
+## Notion setup
+
+No schema changes are required. The existing ISBN number property is supported;
+valid ISBN-10 values are converted to ISBN-13 before writing. A future rich-text
+ISBN property is also supported. Blank ISBNs allow manual entries.
+
+The integration needs **Read content**, **Insert content**, and **Update
+content** capabilities and access to Books. The existing integration previously
+rejected a schema update, so verify these capabilities in Notion before the first
+real save. Creating and editing real records has deliberately not been used as a
+smoke test. The app reports a clear permissions message if Notion denies a write.
+
+Covers are HTTPS external files in Notion for this prototype. Your normal sync
+creates local optimized copies for the public site. Direct image uploads and
+permanent cover storage inside Notion are not implemented yet. Edition formats
+and missing page counts must be confirmed manually. Title searches return works,
+not guaranteed exact editions; ISBN lookup is preferred.
+
+## Phone testing / Netlify deployment
+
+Camera access needs HTTPS on a phone. `http://localhost` works on the development
+computer, but opening its LAN IP over HTTP does not provide camera access. Deploy
+this code to an HTTPS Netlify site for phone testing; this repository has the
+function, redirect and response headers configured. There is no automatic deploy
+or push in this prototype setup.
+
+Set these **server-side function environment variables** in Netlify:
+
+| Variable | Value |
+| --- | --- |
+| `NOTION_API_KEY` | Integration token with Books read/insert/update access |
+| `NOTION_DB_BOOKS` | Existing Books database ID |
+| `BOOKS_APP_KEY` | Random access key generated in `.env.reader` (43+ characters) |
+| `BOOKS_APP_ORIGIN` | Exact HTTPS site origin, such as `https://your-site.netlify.app`, with no path or trailing slash |
+| `BOOKS_LOOKUP_CONTACT` | Optional contact email for identified Open Library requests |
+| `GOOGLE_BOOKS_API_KEY` | Optional; enables Google Books fallback when Open Library finds nothing or fails |
+
+These are runtime secrets/configuration, never browser build variables. The
+Eleventy build still needs no Notion credentials. Configure a separate origin for
+a preview deployment; mismatched origins intentionally cannot call the API.
+
+Open `/reader/` on your phone, sign in, and use **Add to Home Screen** / **Install
+app**. A manifest and icons are included; the prototype does not cache private
+API responses or provide offline functionality. The public app shell contains no
+book records or credentials.
+
+## Implementation and verification
+
+- `lib/reader/books.js`: normalization, validation, Notion access and transitions.
+- `lib/reader/lookup.js`: Open Library, optional Google Books fallback and cache.
+- `lib/reader/api.js`: authenticated operations and error responses.
+- `netlify/functions/reader.js`: deployment entry point.
+- `src/reader/` and `src/assets/reader/`: interface, camera decoder and manifest.
+- `scripts/reader-dev.js`: local static/API server.
+
+```sh
+npm test
+npm run build
+```
+
+The app blocks repeated submits in one tab and rechecks ISBNs before creation.
+Notion does not offer an atomic unique ISBN constraint or conditional page update:
+simultaneous saves from two devices can still race. Duplicate checks and edit-time
+checks reduce this risk but are not transactional guarantees. Saves do not trigger
+a public-site deployment. Goodreads integration, rereading history, offline
+writes, and multiple user accounts are outside this prototype.

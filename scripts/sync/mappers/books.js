@@ -30,7 +30,9 @@ module.exports = {
       dateFinish: props["Date Finish"]?.date?.start || null,
       stars: props["Stars"]?.select?.name.length || null,
       asin: props["ASIN"]?.rich_text?.[0]?.plain_text || "",
-      isbn: props["ISBN"]?.rich_text?.[0]?.plain_text || "",
+      isbn: props["ISBN"]?.type === "number"
+        ? String(props["ISBN"].number ?? "")
+        : (props["ISBN"]?.rich_text || []).map((part) => part.plain_text).join(""),
       url: props["URL"]?.url || null,
       coverImage: await ctx.image(rawCover, "book", id),
       fiction: props["Fiction"]?.checkbox || false,

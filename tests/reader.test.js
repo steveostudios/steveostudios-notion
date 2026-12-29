@@ -1,0 +1,107 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { isbn13, isbn10, createBookProperties, updateProperties, makeBooksService, bookFromPage } = require('../lib/reader/books');
+const { createHandler } = require('../lib/reader/api');
+const { createLookup } = require('../lib/reader/lookup');
+const db = '11111111-1111-1111-1111-111111111111';
+const id = '22222222-2222-2222-2222-222222222222';
+const base = { title: 'A book', authors: 'Author One; Author Two', isbn: '0-306-40615-2', format: 'PAPERBACK', total: 300, cover: 'https://covers.openlibrary.org/b/id/1-L.jpg' };
+const book = { format: 'PAPERBACK', start: '2026-12-01', finish: '', total: 300 };
+const page = (overrides = {}) => ({ id, parent: { database_id: db }, last_edited_time: '2026-12-01T00:00:00Z', properties: {
+  Title: { title: [{ plain_text: 'A book' }] }, Format: { select: { name: 'PAPERBACK' } },
+  'Date Start': { date: { start: '2026-12-01' } }, 'Date Finish': { date: null },
+  'Page Total': { number: 300 }, ISBN: { type: 'number', number: 9780306406157 },
+}, ...overrides });
+
+test('ISBNs validate check digits and normalize ten-digit editions to thirteen', () => {
+  assert.equal(isbn13('0-306-40615-2'), '9780306406157');
+  assert.equal(isbn10('9780306406157'), '0306406152');
+  assert.equal(isbn13('080442957X'), '9780804429573');
+  for (const invalid of ['9780306406158', '0306406153', '123', 'not an ISBN', '9770306406158']) assert.throws(() => isbn13(invalid));
+});
+test('new book creates existing Notion fields without starting it', () => {
+  const { properties } = createBookProperties(base);
+  assert.equal(properties.ISBN.number, 9780306406157);
+  assert.deepEqual(properties['Author(s)'].multi_select, [{ name: 'Author One' }, { name: 'Author Two' }]);
+  assert.equal(properties.Own.checkbox, true);
+  assert.equal(properties['Date Start'], undefined);
+  assert.equal(properties.Cover.files[0].external.url, base.cover);
+  assert.equal(createBookProperties({ ...base, format: 'AUDIO', total: 610 }).properties['Minutes Total'].number, 610);
+  assert.equal(createBookProperties(base, 'rich_text').properties.ISBN.rich_text[0].text.content, '9780306406157');
+  assert.throws(() => createBookProperties({ ...base, cover: 'file:///etc/passwd' }));
+  assert.throws(() => createBookProperties({ ...base, authors: 'Last, First' }));
+});
+test('start, read, finish and audio updates target the correct fields', () => {
+  const started = updateProperties('start', { position: 12, date: '2026-12-02' }, { ...book, start: '' });
+  assert.equal(started['Date Start'].date.start, '2026-12-02'); assert.equal(started['Pages Read'].number, 12);
+  assert.deepEqual(updateProperties('read', { position: 50 }, book), { 'Pages Read': { number: 50 } });
+  const finished = updateProperties('finish', { date: '2026-12-29', rating: 4 }, book);
+  assert.equal(finished['Pages Read'].number, 300); assert.equal(finished.Stars.select.name, '⭐⭐⭐⭐');
+  const audio = updateProperties('finish', { date: '2026-12-29', total: 640, rating: '' }, { ...book, format: 'AUDIO', total: null });
+  assert.equal(audio['Minutes Read'].number, 640); assert.equal(audio['Minutes Total'].number, 640); assert.equal(audio.Stars, undefined);
+});
+test('invalid reading transitions and dates cannot write', () => {
+  for (const [action, input, existing] of [
+    ['read', { position: 301 }, book], ['read', { position: -1 }, book],
+    ['read', { position: 5 }, { ...book, start: '' }], ['start', { position: 0, date: '2026-12-29' }, book],
+    ['finish', { date: '2026-11-30' }, book], ['finish', { date: '2026-02-30' }, book],
+    ['finish', { date: '2026-12-29', rating: 6 }, book], ['finish', { date: '2026-12-29' }, { ...book, total: null }],
+    ['read', { position: 3 }, { ...book, finish: '2026-12-20' }],
+  ]) assert.throws(() => updateProperties(action, input, existing));
+});
+test('service enforces database ownership and freshness, then performs one update', async () => {
+  let current = page(); const updates = [];
+  const service = makeBooksService({ databaseId: db, wait: async () => {}, client: { pages: { retrieve: async () => current, update: async args => { updates.push(args); return current; } } } });
+  await assert.rejects(service.update('read', { id, edited: 'old', position: 1 }), /changed/);
+  current = page({ parent: { database_id: 'another-database' } });
+  await assert.rejects(service.update('read', { id, edited: current.last_edited_time, position: 1 }), /not found/);
+  current = page({ archived: true });
+  await assert.rejects(service.update('read', { id, edited: current.last_edited_time, position: 1 }), /not found/);
+  current = page();
+  await service.update('finish', { id, edited: current.last_edited_time, date: '2026-12-29', rating: 5 });
+  assert.equal(updates.length, 1); assert.equal(updates[0].properties['Pages Read'].number, 300);
+});
+test('duplicate ISBN prevents creation; list pagination includes the complete result', async () => {
+  let created = 0; let calls = 0;
+  const service = makeBooksService({ databaseId: db, wait: async () => {}, client: {
+    databases: { retrieve: async () => ({ properties: { ISBN: { type: 'number' } } }), query: async args => { calls++; return { results: [page()], has_more: !args.start_cursor, next_cursor: args.start_cursor ? null : 'next' }; } },
+    pages: { create: async () => { created++; return page(); } },
+  } });
+  await assert.rejects(service.create(base), /already in your library/); assert.equal(created, 0);
+  calls = 0; const books = await service.list('reading'); assert.equal(books.length, 2); assert.equal(calls, 2);
+  assert.equal(bookFromPage(page()).isbn, '9780306406157');
+});
+const env = { BOOKS_APP_KEY: 'a'.repeat(43), BOOKS_APP_ORIGIN: 'https://reader.example' };
+const event = (body, cookie = '', headers = {}) => ({ httpMethod: 'POST', headers: { origin: env.BOOKS_APP_ORIGIN, 'x-reader-request': '1', 'content-type': 'application/json', cookie, ...headers }, body: JSON.stringify(body) });
+test('API requires a signed session, correct origin and explicit JSON request', async () => {
+  let reads = 0; const handler = createHandler({ env, service: { list: async () => { reads++; return []; } } });
+  assert.equal((await handler(event({ action: 'list', state: 'reading' }))).statusCode, 401);
+  assert.equal((await handler(event({ action: 'login', key: 'wrong' }))).statusCode, 401);
+  assert.equal((await handler(event({ action: 'login', key: env.BOOKS_APP_KEY }, '', { origin: 'https://evil.example' }))).statusCode, 403);
+  const login = await handler(event({ action: 'login', key: env.BOOKS_APP_KEY }));
+  assert.equal(login.statusCode, 200); assert.match(login.headers['Set-Cookie'], /HttpOnly; SameSite=Strict/); assert.match(login.headers['Set-Cookie'], /Secure/);
+  const cookie = login.headers['Set-Cookie'].split(';')[0];
+  assert.equal((await handler(event({ action: 'list', state: 'reading' }, cookie))).statusCode, 200); assert.equal(reads, 1);
+  assert.equal((await handler(event({ action: 'list' }, cookie, { 'x-reader-request': '' }))).statusCode, 403);
+  assert.equal((await handler(event({ action: 'list' }, cookie + 'tampered'))).statusCode, 401);
+  assert.equal((await handler(event({ action: 'logout' }, cookie))).headers['Set-Cookie'].includes('Max-Age=0'), true);
+});
+test('API is closed without configuration, expired sessions fail, provider errors are safe', async () => {
+  assert.equal((await createHandler({ env: {} })(event({ action: 'session' }))).statusCode, 503);
+  const issued = createHandler({ env, now: () => 0 });
+  const login = await issued(event({ action: 'login', key: env.BOOKS_APP_KEY }));
+  const cookie = login.headers['Set-Cookie'].split(';')[0];
+  assert.equal((await createHandler({ env })(event({ action: 'session' }, cookie))).statusCode, 401);
+  const handler = createHandler({ env, service: { list: async () => { const e = new Error('private internal data'); e.code = 'restricted_resource'; throw e; } } });
+  const fresh = await handler(event({ action: 'login', key: env.BOOKS_APP_KEY }));
+  const result = await handler(event({ action: 'list' }, fresh.headers['Set-Cookie'].split(';')[0]));
+  assert.equal(result.statusCode, 403); assert.doesNotMatch(result.body, /private internal data/);
+});
+test('lookup caches exact ISBN metadata and allows manual entry when providers fail', async () => {
+  let calls = 0;
+  const lookup = createLookup({ fetcher: async () => { calls++; return { ok: true, json: async () => ({ 'ISBN:9780306406157': { title: 'A book', authors: [{ name: 'Author' }], number_of_pages: 300 } }) }; } });
+  assert.equal((await lookup('0306406152')).books[0].isbn, '9780306406157');
+  await lookup('9780306406157'); assert.equal(calls, 1);
+  const fallback = createLookup({ fetcher: async () => { throw new Error(); } });
+  const result = await fallback('9780306406157'); assert.deepEqual(result.books, []); assert.equal(result.warnings.length, 1);
+});

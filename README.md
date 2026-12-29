@@ -57,3 +57,9 @@ Notion are preserved; skip status takes precedence on the website. Zero still
 means started but unfinished, and stays in the queue unless explicitly skipped.
 The family queue excludes movies everyone skipped and otherwise retains its
 first-unwatched-movie behavior. Personal pages list skips separately from Seen.
+
+## Reader prototype
+
+Run `npm run dev:reader` for the private four-action book tracker at
+`http://localhost:8787/reader/`. See [READER_SETUP.md](READER_SETUP.md) for the
+access key, Notion permissions, phone camera testing, and deployment settings.

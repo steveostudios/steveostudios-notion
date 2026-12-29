@@ -28,7 +28,7 @@ h4 {
 }
 
 body {
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-body);
   font-weight: 300;
   color: var(--black);
 }

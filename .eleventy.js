@@ -8,6 +8,8 @@ dotenv.config();
 
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets");
+  eleventyConfig.addPassthroughCopy({ "node_modules/@zxing/browser/umd/zxing-browser.min.js": "assets/reader/scanner.js" });
+  eleventyConfig.addPassthroughCopy("src/reader/manifest.webmanifest");
 
   // get current year (for footer)
   eleventyConfig.addNunjucksShortcode("currentYear", function() {

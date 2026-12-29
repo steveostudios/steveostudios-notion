@@ -1,0 +1,93 @@
+---
+permalink: /reader/index.html
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#1f1f1f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Reader</title>
+  <link rel="manifest" href="/reader/manifest.webmanifest">
+  <link rel="icon" href="/assets/reader/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/reader/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/typography.css">
+  <link rel="stylesheet" href="/assets/reader/reader.css">
+  <script defer src="/assets/reader/scanner.js"></script>
+  <script defer src="/assets/reader/reader.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead"><a href="/reader/" class="brand"><span class="brand-icon" aria-hidden="true">{{ "assets/img/icons/book-light.svg" | svgContents | safe }}</span><span class="brand-name">Reader<small>{{ me.title }}</small></span></a><button id="logout" class="quiet" hidden>Sign out</button></header>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <section id="login-panel" class="intro">
+      <form id="login-form" class="paper login-card">
+        <h1>Sign in</h1>
+        <label for="access-key">Access key</label>
+        <input id="access-key" type="password" autocomplete="current-password" required placeholder="Paste your private access key">
+        <button type="submit">Open my library <span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+    <section id="library-panel" hidden>
+      <nav class="actions" aria-label="Book actions">
+        <button data-action="new"><span aria-hidden="true">＋</span>New</button>
+        <button data-action="start"><span aria-hidden="true">▷</span>Start</button>
+        <button data-action="read" aria-current="page"><span aria-hidden="true">▥</span>Read</button>
+        <button data-action="finish"><span aria-hidden="true">✓</span>Finish</button>
+      </nav>
+      <section id="new-panel" hidden>
+        <form id="lookup-form" class="lookup paper">
+          <label for="query">ISBN, book title, or author</label>
+          <div class="input-row"><input id="query" type="search" required minlength="2" maxlength="200" placeholder="Scan or type an ISBN" autocomplete="off"><button type="submit">Find book</button></div>
+          <div class="tools"><button type="button" id="scan" class="secondary">Scan barcode</button><label class="button secondary" for="barcode-photo">Scan a photo</label><input id="barcode-photo" type="file" accept="image/*" capture="environment" hidden><button type="button" id="manual" class="quiet">Add manually</button></div>
+        </form>
+        <section id="camera-panel" class="paper" hidden aria-label="Barcode camera"><video id="camera" muted playsinline></video><p class="hint">Keep the full barcode in view, with good light.</p><button id="stop-scan" class="secondary">Close camera</button></section>
+        <div id="lookup-results" class="book-list" hidden></div>
+        <form id="new-form" class="paper editor" hidden>
+          <h2>Book details</h2>
+          <div class="cover-preview"><img id="new-cover-preview" alt="Selected book cover" hidden></div>
+          <label>Title<input name="title" required maxlength="500"></label>
+          <label>Author(s)<input name="authors" required maxlength="500" placeholder="Separate authors with semicolons"></label>
+          <div class="form-grid"><label>ISBN<input name="isbn" inputmode="text" maxlength="30" placeholder="Optional for a manual entry"></label><label>Format<select name="format"><option value="PAPERBACK">Paperback</option><option value="HARDCOVER">Hardcover</option><option value="EBOOK">E-book</option><option value="AUDIO">Audiobook</option></select></label></div>
+          <label id="new-total-label"><span>Total pages</span><input name="total" inputmode="numeric" placeholder="Optional if unknown"></label>
+          <label>Cover image URL<input name="cover" type="url" placeholder="https://…" maxlength="2000"></label>
+          <div class="checks"><label><input type="checkbox" name="own" checked>I own this book</label><label><input type="checkbox" name="fiction">Fiction</label></div>
+          <button type="submit">Add book</button>
+        </form>
+      </section>
+      <section id="list-panel">
+        <div class="list-toolbar"><label for="filter">Find a book</label><button id="refresh" class="quiet">Refresh</button></div><input id="filter" type="search" placeholder="Filter by title or author" autocomplete="off">
+        <p class="hint" id="list-count"></p><div id="book-list" class="book-list"></div>
+      </section>
+    </section>
+  </main>
+  <dialog id="book-dialog" aria-labelledby="book-title">
+    <form id="update-form" class="editor">
+      <div class="dialog-top"><p class="eyebrow" id="dialog-action">Reading progress</p><button type="button" id="close-dialog" class="quiet" aria-label="Close book">✕</button></div>
+      <div class="modal-book">
+        <img id="book-cover" class="modal-cover" alt="" referrerpolicy="no-referrer" hidden>
+        <span id="book-cover-fallback" class="modal-cover cover blank" aria-hidden="true">▥</span>
+        <div><h2 id="book-title"></h2><p id="book-author" class="hint"></p></div>
+      </div>
+      <div class="modal-progress">
+        <div class="progress-heading"><span id="progress-label">Progress</span><output id="progress-percent" aria-live="polite">0%</output></div>
+        <progress id="book-progress" max="100" value="0" aria-label="Reading progress"></progress>
+        <p id="progress-position" class="hint"></p>
+      </div>
+      <p id="dialog-error" class="notice error" role="alert" hidden></p>
+      <label id="date-label">Date<input name="date" type="date"></label>
+      <label id="position-label"><span>Current page</span><input name="position" inputmode="numeric" required></label>
+      <label id="total-label"><span>Total pages</span><input name="total" inputmode="numeric"></label>
+      <label id="rating-label">Your rating<select name="rating"><option value="">Leave unrated</option><option value="1">★ · 1</option><option value="2">★★ · 2</option><option value="3">★★★ · 3</option><option value="4">★★★★ · 4</option><option value="5">★★★★★ · 5</option></select></label>
+      <button type="submit" id="save-update">Save progress</button>
+      <button type="button" id="reload-book" class="secondary" hidden>Refresh this book</button>
+    </form>
+  </dialog>
+</body>
+</html>
