@@ -20,6 +20,7 @@ module.exports = {
         slugify(props.Title?.title?.[0]?.plain_text) ||
         "untitled",
       authors: props["Author(s)"]?.multi_select || null,
+      publishers: props["Publishers"]?.multi_select || [],
       pageTotal: props["Page Total"]?.number || null,
       pagesRead: props["Pages Read"]?.number || null,
       minutesTotal: props["Minutes Total"]?.number || null,

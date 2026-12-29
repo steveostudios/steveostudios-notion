@@ -58,12 +58,13 @@ test('single lookup fills the form without creating; finish preserves a known au
   const ui = setup(async input => {
     requests.push(input);
     if (input.action === 'list') return { body: { books: [{ ...existing, format: 'AUDIO', total: 610 }] } };
-    if (input.action === 'lookup') return { body: { books: [{ title: 'New book', authors: 'Writer', isbn: '9780306406157', total: 300, format: 'PAPERBACK' }], duplicates: [], warnings: [] } };
+    if (input.action === 'lookup') return { body: { books: [{ title: 'New book', authors: 'Writer', publishers: 'Example Press', isbn: '9780306406157', total: 300, format: 'PAPERBACK' }], duplicates: [], warnings: [] } };
     return { body: { ok: true, book: { title: 'New book' } } };
   }); t.after(() => ui.dom.window.close());
   const { $, w, submit } = ui;
   await until(() => $('book-list').querySelector('button'));
   w.document.querySelector('[data-action="new"]').click();
+  assert.equal(w.document.activeElement, $('query'));
   $('query').value = '9780306406157'; submit($('lookup-form'));
   await until(() => !$('new-form').hidden);
   assert.equal($('lookup-results').hidden, true);
@@ -72,7 +73,9 @@ test('single lookup fills the form without creating; finish preserves a known au
   submit($('new-form'));
   await until(() => requests.some(r => r.action === 'create'));
   assert.equal(requests.find(r => r.action === 'create').title, 'New book');
+  assert.equal(requests.find(r => r.action === 'create').publishers, 'Example Press');
   await until(() => !$('new-form').querySelector('[type="submit"]').disabled);
+  assert.equal(w.document.activeElement, $('query'));
   w.document.querySelector('[data-action="finish"]').click();
   await until(() => $('book-list').querySelector('button'));
   $('book-list').querySelector('button').click();
@@ -112,6 +115,7 @@ test('a new lookup clears the previous form, multiple matches need selection, an
   const first = { title: 'First book', authors: 'First author', format: 'PAPERBACK' };
   await until(() => $('list-count').textContent === '0 books');
   w.document.querySelector('[data-action="new"]').click();
+  assert.equal(w.document.activeElement, $('query'));
   $('query').value = 'first'; submit($('lookup-form'));
   await until(() => pending.has('first'));
   pending.get('first')(result([first]));

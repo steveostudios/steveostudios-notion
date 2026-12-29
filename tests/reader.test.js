@@ -25,7 +25,9 @@ test('new book creates existing Notion fields without starting it', () => {
   assert.deepEqual(properties['Author(s)'].multi_select, [{ name: 'Author One' }, { name: 'Author Two' }]);
   assert.equal(properties.Own.checkbox, true);
   assert.equal(properties['Date Start'], undefined);
-  assert.equal(properties.Cover.files[0].external.url, base.cover);
+  assert.equal(properties.Cover, undefined);
+  assert.equal(createBookProperties(base).cover, base.cover);
+  assert.deepEqual(createBookProperties({ ...base, publishers: 'Example, Inc.; Second Press' }).properties.Publishers.multi_select, [{ name: 'Example Inc.' }, { name: 'Second Press' }]);
   assert.equal(createBookProperties({ ...base, format: 'AUDIO', total: 610 }).properties['Minutes Total'].number, 610);
   assert.equal(createBookProperties(base, 'rich_text').properties.ISBN.rich_text[0].text.content, '9780306406157');
   assert.throws(() => createBookProperties({ ...base, cover: 'file:///etc/passwd' }));
@@ -99,9 +101,9 @@ test('API is closed without configuration, expired sessions fail, provider error
 });
 test('lookup caches exact ISBN metadata and allows manual entry when providers fail', async () => {
   let calls = 0;
-  const lookup = createLookup({ fetcher: async () => { calls++; return { ok: true, json: async () => ({ 'ISBN:9780306406157': { title: 'A book', authors: [{ name: 'Author' }], number_of_pages: 300 } }) }; } });
+  const lookup = createLookup({ fetcher: async () => { calls++; return { ok: true, json: async () => ({ 'ISBN:9780306406157': { title: 'A book', authors: [{ name: 'Author' }], publishers: [{ name: 'Example Press' }], number_of_pages: 300 } }) }; } });
   assert.equal((await lookup('0306406152')).books[0].isbn, '9780306406157');
-  await lookup('9780306406157'); assert.equal(calls, 1);
+  assert.equal((await lookup('9780306406157')).books[0].publishers, 'Example Press'); assert.equal(calls, 1);
   const fallback = createLookup({ fetcher: async () => { throw new Error(); } });
   const result = await fallback('9780306406157'); assert.deepEqual(result.books, []); assert.equal(result.warnings.length, 1);
 });
@@ -115,7 +117,7 @@ test('read-only connection performs every read; only explicit saves use the writ
     },
     pages: { retrieve: async () => { readCalls.push('page'); return page(); } },
   };
-  const writer = { pages: {
+  const writer = { fileUploads: { create: async () => ({ id: 'upload', status: 'uploaded', content_type: 'image/jpeg', filename: 'cover.jpg' }) }, pages: {
     create: async args => { writes.push({ type: 'create', args }); return page(); },
     update: async args => { writes.push({ type: 'update', args }); return page(); },
   } };
@@ -145,4 +147,44 @@ test('missing write token keeps reads available and never falls back to the read
   assert.deepEqual(await service.list('reading'), []);
   await assert.rejects(service.create(base), e => e.status === 503 && /write connection/.test(e.message));
   await assert.rejects(service.update('read', { id, edited: page().last_edited_time, position: 20 }), e => e.status === 503);
+});
+
+test('cover is imported before creating a book and saved as a Notion file upload', async () => {
+  const operations = []; let created;
+  const reader = { databases: {
+    retrieve: async () => ({ properties: { ISBN: { type: 'number' } } }),
+    query: async () => ({ results: [], has_more: false }),
+  } };
+  const writer = {
+    fileUploads: {
+      create: async args => { operations.push('import'); assert.equal(args.external_url, base.cover); assert.equal(args.mode, 'external_url'); return { id: 'upload-id', status: 'pending' }; },
+      retrieve: async () => { operations.push('upload-status'); return { id: 'upload-id', status: 'uploaded', content_type: 'image/jpeg', filename: 'cover.jpg' }; },
+    },
+    pages: { create: async args => { operations.push('create'); created = args; return page(); } },
+  };
+  const service = makeBooksService({ databaseId: db, client: reader, writeClient: writer, wait: async () => {} });
+  await service.create({ ...base, publishers: 'Example Press' });
+  assert.deepEqual(operations, ['import', 'upload-status', 'create']);
+  assert.deepEqual(created.properties.Cover.files, [{ name: 'cover.jpg', type: 'file_upload', file_upload: { id: 'upload-id' } }]);
+  assert.equal(created.properties.Publishers.multi_select[0].name, 'Example Press');
+});
+
+test('failed, unfinished and non-image cover imports never create a book', async () => {
+  for (const upload of [
+    { status: 'failed' }, { status: 'pending' }, { status: 'uploaded', content_type: 'application/pdf' },
+  ]) {
+    const reader = { databases: { retrieve: async () => ({ properties: { ISBN: { type: 'number' } } }), query: async () => ({ results: [], has_more: false }) } };
+    const writer = { fileUploads: { create: async () => ({ id: 'upload', ...upload }), retrieve: async () => ({ id: 'upload', ...upload }) }, pages: { create: async () => assert.fail('Book must not be created on import failure') } };
+    const service = makeBooksService({ databaseId: db, client: reader, writeClient: writer, wait: async () => {} });
+    await assert.rejects(service.create(base), /No book was added/);
+  }
+});
+
+test('Google Books fallback includes publisher; title search avoids ambiguous editions', async () => {
+  const google = createLookup({ googleKey: 'test', fetcher: async url => ({ ok: true, json: async () => url.includes('googleapis') ? { items: [{ volumeInfo: { title: 'A book', authors: ['Writer'], publisher: 'Google Press' } }] } : {} }) });
+  assert.equal((await google('9780306406157')).books[0].publishers, 'Google Press');
+  const search = createLookup({ fetcher: async () => ({ ok: true, json: async () => ({ docs: [{ title: 'One publisher', publisher: ['Single Press'] }, { title: 'Multiple editions', publisher: ['One', 'Two'] }] }) }) });
+  const result = await search('book title');
+  assert.equal(result.books[0].publishers, 'Single Press');
+  assert.equal(result.books[1].publishers, '');
 });

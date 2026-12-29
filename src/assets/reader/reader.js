@@ -81,7 +81,8 @@
     const lookupButton = $('lookup-form').querySelector('[type="submit"]'); lookupButton.disabled = false; lookupButton.textContent = 'Find book';
     document.querySelectorAll('[data-action]').forEach(b => { if (b.dataset.action === action) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     $('new-panel').hidden = action !== 'new'; $('list-panel').hidden = action === 'new'; $('refresh').hidden = action === 'new'; $('filter').value = '';
-    if (action !== 'new') await loadBooks();
+    if (action === 'new') $('query').focus();
+    else await loadBooks();
   }
   function updatePreview() {
     const form = $('new-form'); const img = $('new-cover-preview'); const url = form.elements.cover.value;
@@ -95,7 +96,7 @@
   }
   function editNew(book = {}) {
     const form = $('new-form'); form.hidden = false; form.reset();
-    for (const name of ['title', 'authors', 'isbn', 'total', 'cover', 'format']) form.elements[name].value = book[name] ?? (name === 'format' ? 'PAPERBACK' : '');
+    for (const name of ['title', 'authors', 'publishers', 'isbn', 'total', 'cover', 'format']) form.elements[name].value = book[name] ?? (name === 'format' ? 'PAPERBACK' : '');
     form.elements.own.checked = book.own !== false; form.elements.fiction.checked = book.fiction === true;
     $('lookup-results').replaceChildren(); $('lookup-results').hidden = true;
     updatePreview(); saveDraft(); form.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -227,7 +228,7 @@
       try {
         const result = await api('create', input); form.hidden = true; form.reset(); $('lookup-results').replaceChildren(); $('query').value = '';
         try { localStorage.removeItem('reader-new-draft'); } catch {}
-        notice(`Added “${result.book.title}”.`); $('notice').scrollIntoView({ behavior: 'smooth' });
+        notice(`Added “${result.book.title}”.`); $('query').focus();
       } catch (error) { notice(error.message, true); $('notice').scrollIntoView({ behavior: 'smooth' }); }
     });
   });
@@ -255,6 +256,6 @@
   (async () => {
     try { await api('session'); loggedIn(true); await navigate('read'); }
     catch (error) { if (error.status !== 401) notice(error.message, true); }
-    try { const draft = JSON.parse(localStorage.getItem('reader-new-draft') || 'null'); if (draft) { const form = $('new-form'); for (const name of ['title','authors','isbn','total','cover','format']) if (draft[name] != null) form.elements[name].value = draft[name]; form.elements.own.checked = draft.own !== false; form.elements.fiction.checked = draft.fiction === true; form.hidden = false; updatePreview(); } } catch {}
+    try { const draft = JSON.parse(localStorage.getItem('reader-new-draft') || 'null'); if (draft) { const form = $('new-form'); for (const name of ['title','authors','publishers','isbn','total','cover','format']) if (draft[name] != null) form.elements[name].value = draft[name]; form.elements.own.checked = draft.own !== false; form.elements.fiction.checked = draft.fiction === true; form.hidden = false; updatePreview(); } } catch {}
   })();
 })();

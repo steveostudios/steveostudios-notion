@@ -28,7 +28,7 @@ frontend; backend edits require restarting the dev server.
 
 - **New:** scan a back-cover ISBN barcode with the camera, decode a photo, type an
   ISBN, or search a title/author. A single result fills the form automatically; choose among multiple matches. Correct its edition,
-  authors, format, total and cover, then confirm. No record is created by scanning
+  authors, publishers, format, total and cover, then confirm. No record is created by scanning
   or selecting a result. Manual entry works without a lookup. Authors are
   separated by semicolons because Notion multi-select options cannot use commas.
 - **Start:** pick an unstarted book (owned books first), enter a start date and
@@ -57,18 +57,24 @@ using that connection.
 
 Use a second integration with **Insert content** and **Update content** capabilities
 and access limited to the Books database for `NOTION_BOOKS_WRITE_KEY`. Only actual
-page creation and updates use this token. Missing write configuration disables
+page creation, updates and cover imports use this token. Missing write configuration disables
 saving without disabling browsing; there is no fallback to the read token.
 
 The app reports a permissions error if the relevant connection cannot access
 Books or perform its operation. Tests use separate fake read/write connections;
 no existing reading data is changed as an integration test.
 
-Covers are HTTPS external files in Notion for this prototype. Your normal sync
-creates local optimized copies for the public site. Direct image uploads and
-permanent cover storage inside Notion are not implemented yet. Edition formats
-and missing page counts must be confirmed manually. Title searches return works,
-not guaranteed exact editions; ISBN lookup is preferred.
+Cover links are imported into Notion file storage before a new book is saved,
+including manually entered HTTPS links. If the import fails, no book is created
+and the form remains available to correct the URL. Existing external covers are
+not converted automatically. Your normal sync creates local optimized copies
+for the public site.
+
+Publisher data from ISBN lookups fills the editable Publishers field. Separate
+multiple publishers with semicolons; commas are removed to fit Notion multi-select
+options. Edition formats and missing page counts must be confirmed manually.
+Title searches return works, not guaranteed exact editions, and leave publishers
+blank when editions have different publishers; ISBN lookup is preferred.
 
 ## Phone testing / Netlify deployment
 
