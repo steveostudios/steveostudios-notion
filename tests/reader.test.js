@@ -39,11 +39,13 @@ test('start, read, finish and audio updates target the correct fields', () => {
   assert.deepEqual(updateProperties('read', { position: 50 }, book), { 'Pages Read': { number: 50 } });
   const finished = updateProperties('finish', { date: '2026-12-29', rating: 4 }, book);
   assert.equal(finished['Pages Read'].number, 300); assert.equal(finished.Stars.select.name, '⭐⭐⭐⭐');
-  const audio = updateProperties('finish', { date: '2026-12-29', total: 640, rating: '' }, { ...book, format: 'AUDIO', total: null });
-  assert.equal(audio['Minutes Read'].number, 640); assert.equal(audio['Minutes Total'].number, 640); assert.equal(audio.Stars, undefined);
+  const audio = updateProperties('finish', { date: '2026-12-29', total: 999, rating: 3 }, { ...book, format: 'AUDIO', total: 640 });
+  assert.equal(audio['Minutes Read'].number, 640); assert.equal(audio['Minutes Total'], undefined); assert.equal(audio.Stars.select.name, '⭐⭐⭐');
 });
 test('invalid reading transitions and dates cannot write', () => {
   for (const [action, input, existing] of [
+    ['finish', { date: '2026-12-29', rating: '' }, book], ['finish', { rating: 4 }, book],
+    ['finish', { date: '2026-12-29', rating: 2.5 }, book],
     ['read', { position: 301 }, book], ['read', { position: -1 }, book],
     ['read', { position: 5 }, { ...book, start: '' }], ['start', { position: 0, date: '2026-12-29' }, book],
     ['finish', { date: '2026-11-30' }, book], ['finish', { date: '2026-02-30' }, book],

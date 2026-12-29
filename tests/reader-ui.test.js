@@ -84,7 +84,8 @@ test('single lookup fills the form without creating; finish preserves a known au
   assert.equal($('progress-label').textContent, 'On finish');
   $('update-form').elements.rating.value = '5'; submit($('update-form'));
   await until(() => requests.some(r => r.action === 'finish'));
-  assert.equal(requests.find(r => r.action === 'finish').total, 610);
+  assert.equal(requests.find(r => r.action === 'finish').position, 610);
+  assert.equal(requests.find(r => r.action === 'finish').total, undefined);
   await until(() => !$('save-update').disabled);
 });
 
@@ -148,7 +149,7 @@ test('a new lookup clears the previous form, multiple matches need selection, an
   assert.equal($('new-form').elements.title.value, '');
 });
 
-test('modal shows cover, handles missing cover and allows entering an unknown total', async t => {
+test('Read shows cover, handles missing cover and allows entering an unknown total', async t => {
   const requests = [];
   const ui = setup(async input => {
     requests.push(input);
@@ -156,8 +157,6 @@ test('modal shows cover, handles missing cover and allows entering an unknown to
     return { body: { ok: true } };
   }); t.after(() => ui.dom.window.close());
   const { $, w, submit } = ui;
-  await until(() => $('book-list').querySelector('button'));
-  w.document.querySelector('[data-action="finish"]').click();
   await until(() => $('book-list').querySelector('button'));
   $('book-list').querySelector('button').click();
   assert.equal($('book-cover').getAttribute('src'), 'https://example.com/cover.jpg');
@@ -168,10 +167,95 @@ test('modal shows cover, handles missing cover and allows entering an unknown to
   assert.equal($('update-form').elements.total.readOnly, false);
   $('update-form').elements.total.value = '10:30';
   $('update-form').elements.total.dispatchEvent(new w.Event('input', { bubbles: true }));
-  assert.equal($('progress-percent').textContent, '100%');
-  assert.equal($('progress-position').textContent, '630 / 630 minutes');
+  assert.equal($('progress-percent').textContent, '2%');
+  assert.equal($('progress-position').textContent, '12 / 630 minutes');
   submit($('update-form'));
-  await until(() => requests.some(r => r.action === 'finish'));
-  assert.equal(requests.find(r => r.action === 'finish').total, 630);
+  await until(() => requests.some(r => r.action === 'read'));
+  assert.equal(requests.find(r => r.action === 'read').total, 630);
   await until(() => !$('save-update').disabled);
+});
+
+test('audio progress converts percentage, elapsed and remaining time into minutes', async t => {
+  for (const [mode, value, expected] of [['percent', '25.5', 153], ['position', '2:30', 150], ['remaining', '2:30', 450], ['remaining', '0', 600], ['percent', '0', 0], ['percent', '100', 600]]) {
+    const requests = [];
+    const ui = setup(async input => { requests.push(input); return { body: input.action === 'list' ? { books: [{ ...existing, format: 'AUDIO', total: 600 }] } : { ok: true } }; });
+    t.after(() => ui.dom.window.close());
+    const { $, w, submit } = ui;
+    await until(() => $('book-list').querySelector('button'));
+    $('book-list').querySelector('button').click();
+    const form = $('update-form'); form.elements.progressMode.value = mode;
+    form.elements.progressMode.dispatchEvent(new w.Event('change'));
+    assert.equal(form.elements.position.value, '');
+    form.elements.position.value = value;
+    form.elements.position.dispatchEvent(new w.Event('input', { bubbles: true }));
+    assert.equal($('progress-position').textContent, `${expected} / 600 minutes`);
+    submit(form); await until(() => requests.some(r => r.action === 'read'));
+    assert.equal(requests.find(r => r.action === 'read').position, expected);
+    await until(() => !$('save-update').disabled);
+  }
+});
+
+test('invalid percentages and remaining times do not save', async t => {
+  const requests = [];
+  const ui = setup(async input => { requests.push(input); return { body: input.action === 'list' ? { books: [{ ...existing, format: 'AUDIO', total: 600 }] } : { ok: true } }; });
+  t.after(() => ui.dom.window.close());
+  const { $, submit } = ui;
+  await until(() => $('book-list').querySelector('button'));
+  $('book-list').querySelector('button').click();
+  const form = $('update-form');
+  for (const [mode, value] of [['percent', '101'], ['percent', '-1'], ['percent', ''], ['remaining', '10:01'], ['remaining', '1:90']]) {
+    form.elements.progressMode.value = mode; form.elements.position.value = value; submit(form);
+    assert.equal($('dialog-error').hidden, false);
+  }
+  assert.equal(requests.some(r => r.action === 'read'), false);
+});
+
+test('Start uses a read-only total, ebook percentage, and backdrop dismissal', async t => {
+  const requests = [];
+  const ui = setup(async input => { requests.push(input); return { body: input.action === 'list' ? { books: [{ ...existing, format: 'EBOOK', start: '', total: 320 }] } : { ok: true } }; });
+  t.after(() => ui.dom.window.close());
+  const { $, w, submit } = ui;
+  await until(() => $('book-list').querySelector('button'));
+  w.document.querySelector('[data-action="start"]').click();
+  await until(() => $('book-list').querySelector('button'));
+  $('book-list').querySelector('button').click();
+  const form = $('update-form'), dialog = $('book-dialog');
+  assert.equal(form.elements.total.readOnly, true);
+  assert.equal($('position-fields').hidden, false);
+  dialog.getBoundingClientRect = () => ({ left: 10, right: 100, top: 10, bottom: 100 });
+  for (const type of ['pointerdown', 'click']) dialog.dispatchEvent(new w.MouseEvent(type, { clientX: 50, clientY: 50 }));
+  assert.equal(dialog.open, true);
+  for (const type of ['pointerdown', 'click']) dialog.dispatchEvent(new w.MouseEvent(type, { clientX: 1, clientY: 1 }));
+  assert.equal(dialog.open, false);
+  $('book-list').querySelector('button').click();
+  form.elements.progressMode.value = 'percent'; form.elements.position.value = '12.5'; submit(form);
+  await until(() => requests.some(r => r.action === 'start'));
+  assert.equal(requests.find(r => r.action === 'start').position, 40);
+  assert.equal(requests.find(r => r.action === 'start').total, undefined);
+  await until(() => !$('save-update').disabled);
+});
+
+test('Finish hides position fields, requires rating and date, and cannot invent missing totals', async t => {
+  const requests = [];
+  let total = 100;
+  const ui = setup(async input => { requests.push(input); return { body: input.action === 'list' ? { books: [{ ...existing, total }] } : { ok: true } }; });
+  t.after(() => ui.dom.window.close());
+  const { $, w, submit } = ui;
+  await until(() => $('book-list').querySelector('button'));
+  w.document.querySelector('[data-action="finish"]').click();
+  await until(() => $('book-list').querySelector('button'));
+  $('book-list').querySelector('button').click();
+  const form = $('update-form');
+  assert.equal($('position-fields').hidden, true);
+  assert.equal($('progress-mode-label').hidden, true);
+  assert.equal(form.elements.rating.required, true);
+  assert.equal(form.elements.date.required, true);
+  submit(form); assert.equal($('dialog-error').hidden, false);
+  form.elements.rating.value = '4'; form.elements.date.value = ''; submit(form);
+  assert.equal(requests.some(r => r.action === 'finish'), false);
+  $('close-dialog').click(); total = null; $('refresh').click();
+  await until(() => $('book-list').querySelector('button'));
+  $('book-list').querySelector('button').click(); form.elements.rating.value = '4'; submit(form);
+  assert.match($('dialog-error').textContent, /missing total/);
+  assert.equal(requests.some(r => r.action === 'finish'), false);
 });

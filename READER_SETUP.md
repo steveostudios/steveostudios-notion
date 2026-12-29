@@ -32,12 +32,19 @@ frontend; backend edits require restarting the dev server.
   or selecting a result. Manual entry works without a lookup. Authors are
   separated by semicolons because Notion multi-select options cannot use commas.
 - **Start:** pick an unstarted book (owned books first), enter a start date and
-  current position. The date defaults to the device's local day.
-- **Read:** pick a currently reading book and enter an absolute page or playback
-  position. For audio, enter minutes or `hours:minutes`.
-- **Finish:** confirm the finish date, total and optional 1–5 rating. One Notion
-  update sets finish date, completed position and rating. Known totals are
-  read-only in Read and Finish; a missing total can be entered before finishing.
+  current position. The date defaults to the device's local day. The total is read-only.
+- **Read:** pick a currently reading book and enter a page or percentage. Audio
+  supports percentage, time elapsed or time left (minutes or `hours:minutes`).
+  Percentages convert to the nearest whole page/minute using the saved total;
+  time left is subtracted from the total duration. Use original book duration,
+  not time adjusted for playback speed. Start supports the same progress methods.
+  Known totals are read-only; missing totals can be entered in Read.
+- **Finish:** choose the required finish date and 1–5 rating. One Notion update
+  sets finish date, completed position and rating using the saved total. There
+  are no page/time fields. If the total is missing, add it in Read first.
+
+Modals close using the close button, Escape, or a click outside the dialog.
+Dismissal is blocked while a save is in progress.
 
 The new-book draft stays in this browser's local storage until saved or signed
 out. It contains book metadata only. There is no offline save queue. Network

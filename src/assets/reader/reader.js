@@ -150,13 +150,36 @@
       if (generation !== state.cameraGeneration) controls.stop(); else state.scanner = controls;
     } catch { stopScanner(); notice('Could not open the camera. Allow camera access, try a photo, or enter the ISBN.', true); }
   }
+  function currentPosition() {
+    const form = $('update-form'); const audio = state.selected.format === 'AUDIO';
+    const value = form.elements.position.value.trim();
+    const mode = form.elements.progressMode.value;
+    const total = position(form.elements.total.value, audio);
+    if (mode === 'position') return position(value, audio);
+    if (!(total > 0)) throw new Error('Add the total in Read before using percentage or time left.');
+    if (mode === 'percent') {
+      if (!/^\d+(\.\d+)?$/.test(value) || Number(value) > 100) throw new Error('Enter a percentage from 0 to 100.');
+      return Math.round(total * Number(value) / 100);
+    }
+    const remaining = position(value, true);
+    if (remaining === '' || remaining > total) throw new Error('Time left must be between zero and the total duration.');
+    return total - remaining;
+  }
+  function progressModeChanged() {
+    const form = $('update-form'); const mode = form.elements.progressMode.value;
+    const audio = state.selected.format === 'AUDIO';
+    $('position-label').querySelector('span').textContent = mode === 'percent' ? 'Percentage' : mode === 'remaining' ? 'Time left' : audio ? 'Time elapsed' : 'Current page';
+    form.elements.position.inputMode = mode === 'percent' ? 'decimal' : audio ? 'text' : 'numeric';
+    form.elements.position.placeholder = mode === 'percent' ? '0–100' : audio ? 'Minutes or h:mm' : 'Page';
+    updateProgress();
+  }
   function updateProgress() {
     const book = state.selected; if (!book) return;
     const form = $('update-form'); const audio = book.format === 'AUDIO';
     let total, current;
     try {
       total = position(form.elements.total.value, audio);
-      current = state.action === 'finish' ? total : position(form.elements.position.value, audio);
+      current = state.action === 'finish' ? total : currentPosition();
     } catch { total = null; current = null; }
     const known = total > 0 && current !== '' && current != null;
     const percent = known ? Math.round(Math.min(100, Math.max(0, current / total * 100))) : null;
@@ -177,14 +200,22 @@
     form.elements.date.value = today(); form.elements.position.value = book.position; form.elements.total.value = book.total ?? '';
     $('date-label').hidden = action === 'read'; form.elements.date.required = action !== 'read';
     $('position-label').hidden = action === 'finish'; form.elements.position.required = action !== 'finish';
-    $('position-label').querySelector('span').textContent = audio ? 'Current minute (or hours:minutes)' : 'Current page';
-    $('total-label').querySelector('span').textContent = audio ? 'Total minutes (or hours:minutes)' : 'Total pages';
-    form.elements.total.readOnly = action !== 'start' && book.total > 0;
-    form.elements.total.required = action === 'finish';
-    form.elements.total.placeholder = 'Enter missing total';
+    $('total-label').querySelector('span').textContent = audio ? 'Total minutes' : 'Total pages';
+    form.elements.total.readOnly = action !== 'read' || book.total > 0;
+    form.elements.total.required = false;
+    $('position-fields').hidden = action === 'finish';
+    $('progress-position').hidden = action === 'finish';
+    $('progress-mode-label').hidden = action === 'finish';
+    form.elements.progressMode.value = 'position';
+    form.elements.progressMode.querySelector('[value=position]').textContent = audio ? 'Time elapsed' : 'Current page';
+    form.elements.progressMode.querySelector('[value=remaining]').hidden = !audio;
+    form.elements.progressMode.querySelector('[value=remaining]').disabled = !audio;
+    form.elements.total.inputMode = audio ? 'text' : 'numeric';
+    form.elements.rating.required = action === 'finish';
+    form.elements.total.placeholder = form.elements.total.readOnly ? 'Not set' : audio ? 'Minutes or h:mm' : 'Enter total';
     $('rating-label').hidden = action !== 'finish';
     $('save-update').textContent = { start: 'Start reading', read: 'Save progress', finish: 'Finish & save rating' }[action];
-    updateProgress();
+    progressModeChanged();
     $('dialog-error').hidden = true; $('reload-book').hidden = true; $('book-dialog').showModal();
   }
   $('login-form').addEventListener('submit', event => {
@@ -233,13 +264,25 @@
     });
   });
   $('update-form').addEventListener('input', updateProgress);
+  $('update-form').elements.progressMode.addEventListener('change', () => {
+    // Different units must not silently reinterpret the previous number.
+    $('update-form').elements.position.value = ''; progressModeChanged();
+    $('update-form').elements.position.focus();
+  });
   $('book-cover').addEventListener('error', () => { $('book-cover').hidden = true; $('book-cover-fallback').hidden = false; });
   $('close-dialog').addEventListener('click', () => { if (!state.saving) $('book-dialog').close(); });
+  let backdropPress = false;
+  const outsideDialog = event => { const r = $('book-dialog').getBoundingClientRect(); return event.target === $('book-dialog') && (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom); };
+  $('book-dialog').addEventListener('pointerdown', event => { backdropPress = outsideDialog(event); });
+  $('book-dialog').addEventListener('click', event => { if (backdropPress && outsideDialog(event) && !state.saving) $('book-dialog').close(); backdropPress = false; });
   $('book-dialog').addEventListener('cancel', e => { if (state.saving) e.preventDefault(); });
   $('update-form').addEventListener('submit', event => {
     event.preventDefault(); const form = event.currentTarget; const book = state.selected; const action = state.action; let input;
     try {
-      input = { id: book.id, edited: book.edited, date: form.elements.date.value, position: position(form.elements.position.value, book.format === 'AUDIO'), total: form.elements.total.readOnly ? book.total : position(form.elements.total.value, book.format === 'AUDIO'), rating: form.elements.rating.value };
+      if (action === 'finish' && !(book.total > 0)) throw new Error('Add the missing total in Read before finishing this book.');
+      if (action === 'finish' && (!form.elements.rating.value || !form.elements.date.value)) throw new Error('Choose a rating and finish date.');
+      input = { id: book.id, edited: book.edited, date: form.elements.date.value, position: action === 'finish' ? book.total : currentPosition(), rating: form.elements.rating.value };
+      if (action === 'read' && !form.elements.total.readOnly) input.total = position(form.elements.total.value, book.format === 'AUDIO');
     } catch (error) { $('dialog-error').textContent = error.message; $('dialog-error').hidden = false; return; }
     busy(form, async () => {
       $('dialog-error').hidden = true;
