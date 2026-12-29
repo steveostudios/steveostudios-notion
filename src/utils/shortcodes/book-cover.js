@@ -1,25 +1,19 @@
-const Image = require("@11ty/eleventy-img");
-
-module.exports = async function (book, showProgress = false) {
-  let imageHtml = "";
-  if (book.coverImage && book.coverImage.large) {
-    try {
-      // Use the pre-optimized large image
-      imageHtml = `<img src="${book.coverImage.large}" alt="${book.title}" loading="lazy" decoding="async" style="width: 100%; height: auto;">`;
-    } catch (e) {
-      console.error(`[bookCover] Error generating image for ${book.title}:`, e);
-    }
-  }
+// Covers are optimized during Notion sync; rendering only uses local image URLs.
+module.exports = function (book, showProgress = false) {
+  const imageHtml = book.coverImage?.large
+    ? `<img src="${book.coverImage.large}" alt="${book.title}" loading="lazy" decoding="async" style="width: 100%; height: auto;">`
+    : "";
+  const hasReview = Boolean(book.content?.trim());
 
   const sideWidth = (book.pageTotal / 100) * 6 + 4;
 
   return `
 <div
   class="book-cover"
-  data-fiction="${ book.fiction ? "fiction" : "nonfiction" }" 
-  data-stars="${ book.stars }" 
-  data-format="${ book.format }" 
-  data-review="${ book.review ? "true" : "false" }" 
+  data-fiction="${ book.fiction ? "fiction" : "nonfiction" }"
+  data-stars="${ book.stars }"
+  data-format="${ book.format }"
+  data-review="${ hasReview ? "true" : "false" }"
   style="--sideWidth: ${sideWidth}px;"
 >
   <div class="book-cover-box">

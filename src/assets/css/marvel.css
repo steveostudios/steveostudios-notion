@@ -615,3 +615,20 @@
 .marvel-member__table-wrap .marvel-member__table {
   width: 100%;
 }
+
+.marvel-skipped,
+.marvel-member__skipped {
+  color: var(--dark-grey);
+}
+
+.marvel-member__skipped {
+  margin: 1.5rem 0;
+}
+
+.marvel-member__skipped summary {
+  cursor: pointer;
+}
+
+.marvel-member__skipped li {
+  margin: 0.4rem 0;
+}

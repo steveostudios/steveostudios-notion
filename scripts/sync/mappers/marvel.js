@@ -10,6 +10,7 @@ const BASE_FIELDS = new Set([
   "Poster Image",
   "Year",
   "Order",
+  "Skipped By",
 ]);
 
 const PREFERRED_MEMBER_ORDER = ["Lauren", "Steve", "Elliot", "Oliver", "Levi"];
@@ -105,6 +106,7 @@ function getMemberField(propertyName) {
 function familyScoreFromReviews(reviews) {
   const values = [];
   for (const review of Object.values(reviews)) {
+    if (review?.skipped) continue;
     const raw = review?.rating;
     if (raw == null || raw === "") continue;
     const n = Number.parseFloat(String(raw).trim());
@@ -149,6 +151,12 @@ module.exports = {
         reviews[member][field] = extracted;
       }
     });
+
+    for (const option of props["Skipped By"]?.multi_select || []) {
+      const member = option.name;
+      if (!reviews[member]) reviews[member] = { watched: "", watchedISO: "", rating: "" };
+      reviews[member].skipped = true;
+    }
 
     Object.values(reviews).forEach((review) => {
       if (!review.watched) {

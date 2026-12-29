@@ -1,6 +1,5 @@
 const dotenv = require("dotenv");
 const { bookStats }= require("./src/utils/bookStats.js")
-const Image = require("@11ty/eleventy-img");
 const { goalProgress } = require("./src/utils/shortcodes/goal-progress.js");
 const bookCover = require("./src/utils/shortcodes/book-cover.js");
 const { lineGraph } = require("./src/utils/shortcodes/graph.js");
@@ -54,37 +53,6 @@ module.exports = function (eleventyConfig) {
     });
   });
   
-  // Images
-  eleventyConfig.addNunjucksAsyncShortcode("image", async function(src, alt, sizes, format) {
-    if(!src) return "";
-
-    let metadata = await Image(src, {
-      widths: [300, 600],
-      formats: [format || "jpeg"],
-      outputDir: "./_site/assets/img/",
-      urlPath: "/assets/img/",
-      cacheOptions: {
-        duration: "1d",
-        directory: ".cache",
-        removeUrlQueryParams: false,
-      },
-    });
-
-    let imageAttributes = {
-      alt,
-      sizes,
-      loading: "lazy",
-      decoding: "async",
-    };
-
-    if (!metadata) {
-      console.error("Metadata is null/undefined for src:", src);
-      return "";
-    }
-
-    return Image.generateHTML(metadata, imageAttributes);
-  });
-
   // Graphs
   eleventyConfig.addNunjucksShortcode(
 		"booksByYearSVG",
@@ -107,7 +75,7 @@ module.exports = function (eleventyConfig) {
 	);
 
   // Book Cover
-  eleventyConfig.addNunjucksAsyncShortcode("bookCover", bookCover);
+  eleventyConfig.addNunjucksShortcode("bookCover", bookCover);
   
   return {
     dir: {

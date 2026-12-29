@@ -15,7 +15,7 @@ permalink: "/marvel/index.html"
           {% for person in marvelMovies.byMember %}
             <div class="marvel-stats__member">
               <h5><a class="marvel-stats__member-link" href="{{ person.url }}">{{ person.name }}</a></h5>
-              <p class="marvel-stats__member-meta">{{ person.ratedCount }} rated{% if person.averageRating %} · avg {{ person.averageRating }}{% endif %}</p>
+              <p class="marvel-stats__member-meta">{{ person.ratedCount }} rated{% if person.skippedCount %} · {{ person.skippedCount }} skipped{% endif %}{% if person.averageRating %} · avg {{ person.averageRating }}{% endif %}</p>
               <ol class="marvel-stats__top-list">
                 {% for pick in marvelMovies.stats.memberTopMovies[person.name] %}
                   <li>
@@ -101,7 +101,9 @@ permalink: "/marvel/index.html"
                     <td>{{ member }}</td>
                     <td>{{ memberReview.watched if memberReview else "" }}</td>
                     <td>
-                      {% if memberReview and memberReview.rating %}
+                      {% if memberReview and memberReview.skipped %}
+                        <span class="marvel-skipped">Skipped</span>
+                      {% elif memberReview and memberReview.rating %}
                         {{ memberReview.rating }}
                       {% endif %}
                     </td>

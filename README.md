@@ -43,3 +43,17 @@ fails the Action if it fails, so GitHub notifications cover the whole chain.
 GitHub secrets required: `NOTION_API_KEY`, `NOTION_DB_BOOKS`, `NOTION_DB_POSTS`,
 `NOTION_DB_PROJECTS`, `NOTION_DB_RESUMES`, `NOTION_DB_MARVEL_MOVIES`,
 `NETLIFY_AUTH_TOKEN`, `NETLIFY_SITE_ID`.
+
+## Skipping Marvel movies
+
+In the Marvel Notion database, use the **Skipped By** multi-select property.
+Select Lauren, Steve, Elliot, Oliver, and/or Levi to skip a movie for them.
+Remove a name to return it to that person's queue. Changes appear after the
+next sync and deploy.
+
+Skipped movies do not need a rating and are excluded from that person's next
+movie, remaining count, averages, and rankings. Existing dates and ratings in
+Notion are preserved; skip status takes precedence on the website. Zero still
+means started but unfinished, and stays in the queue unless explicitly skipped.
+The family queue excludes movies everyone skipped and otherwise retains its
+first-unwatched-movie behavior. Personal pages list skips separately from Seen.

@@ -96,10 +96,13 @@ function assignPersonalBadges(rated) {
 
 function buildMember(name, movies, extremes) {
   const watched = [];
+  const skipped = [];
 
   for (const movie of movies) {
     const review = movie.reviews?.[name];
-    if (review?.watched) watched.push(toRow(movie, review, extremes));
+    if (review?.skipped) {
+      skipped.push({ title: movie.title, slug: movie.slug, year: movie.year });
+    } else if (review?.watched) watched.push(toRow(movie, review, extremes));
   }
 
   const rated = watched.filter((row) => row.ratingNumber != null);
@@ -113,8 +116,8 @@ function buildMember(name, movies, extremes) {
     : null;
 
   // Next up is the first film in release order this person has not rated,
-  // which covers "not watched" and "started but never finished" alike.
-  const nextToRate = movies.find((movie) => toRating(movie.reviews?.[name]?.rating) === null) || null;
+  // excluding explicit skips, including films started but never finished.
+  const nextToRate = movies.find((movie) => !movie.reviews?.[name]?.skipped && toRating(movie.reviews?.[name]?.rating) === null) || null;
 
   return {
     name,
@@ -124,7 +127,10 @@ function buildMember(name, movies, extremes) {
     watchedCount: watched.length,
     ratedCount: rated.length,
     unfinishedCount: watched.filter((row) => row.unfinished).length,
-    remaining: movies.length - rated.length,
+    skipped,
+    skippedCount: skipped.length,
+    eligibleCount: movies.length - skipped.length,
+    remaining: movies.length - rated.length - skipped.length,
     averageRating: average === null ? null : average.toFixed(1),
     highest: ranked[0] || null,
     lowest: ranked.length > 1 ? ranked[ranked.length - 1] : null,

@@ -5,7 +5,7 @@ function parseRating(rating) {
 }
 
 function movieHasAnyWatch(movie, members) {
-  return members.some((member) => Boolean(movie.reviews[member]?.watched));
+  return members.some((member) => Boolean(!movie.reviews[member]?.skipped && movie.reviews[member]?.watched));
 }
 
 /**
@@ -19,6 +19,7 @@ function buildMarvelStats(members, movies) {
     memberTopMovies[member] = movies
       .map((movie) => {
         const review = movie.reviews[member];
+        if (review?.skipped) return null;
         const numericRating = parseRating(review?.rating);
         if (numericRating == null) return null;
         return { title: movie.title, rating: review.rating, numericRating };
@@ -42,7 +43,10 @@ function buildMarvelStats(members, movies) {
     }
   }
 
-  const nextMovie = movies.find((movie) => !movieHasAnyWatch(movie, members)) || null;
+  const nextMovie = movies.find((movie) =>
+    !movieHasAnyWatch(movie, members) &&
+    members.some((member) => !movie.reviews[member]?.skipped)
+  ) || null;
 
   return {
     memberTopMovies,

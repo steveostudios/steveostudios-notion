@@ -43,12 +43,13 @@ eleventyComputed:
           </div>
         </div>
       {% else %}
-        <p class="marvel-member__muted">Every movie rated. Nothing left.</p>
+        <p class="marvel-member__muted">All caught up. Every movie is rated or skipped.</p>
       {% endif %}
     </div>
 
     <dl class="marvel-member__figures">
-      <div><dt>Rated</dt><dd>{{ member.ratedCount }}<span> / {{ marvelMovies.movies.length }}</span></dd></div>
+      <div><dt>Rated</dt><dd>{{ member.ratedCount }}<span> / {{ member.eligibleCount }}</span></dd></div>
+      {% if member.skippedCount %}<div><dt>Skipped</dt><dd>{{ member.skippedCount }}</dd></div>{% endif %}
       <div><dt>Average</dt><dd>{{ member.averageRating or "&mdash;" | safe }}<span> /10</span></dd></div>
       {% if member.highest %}
         <div><dt>Highest</dt><dd class="marvel-member__pick">{{ member.highest.title }}<span> {{ member.highest.rating }}/10</span></dd></div>
@@ -58,6 +59,17 @@ eleventyComputed:
       {% endif %}
     </dl>
   </section>
+
+  {% if member.skippedCount %}
+    <details class="marvel-member__skipped">
+      <summary>Skipped movies ({{ member.skippedCount }})</summary>
+      <ul>
+        {% for movie in member.skipped %}
+          <li><a href="/marvel/#movie-{{ movie.slug }}">{{ movie.title }}</a>{% if movie.year %} ({{ movie.year }}){% endif %}</li>
+        {% endfor %}
+      </ul>
+    </details>
+  {% endif %}
 
   <h4 class="marvel-member__seen-heading">Seen {{ member.watchedCount }}</h4>
 
