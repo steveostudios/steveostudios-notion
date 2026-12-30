@@ -18,6 +18,7 @@ function setup(handler) {
     const result = await handler(JSON.parse(options.body));
     return { ok: (result.status || 200) < 400, status: result.status || 200, json: async () => result.body };
   };
+  w.eval(fs.readFileSync('src/assets/js/book-cover.js', 'utf8'));
   w.eval(script);
   return { dom, w, $: id => w.document.getElementById(id), submit: form => form.dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true })) };
 }
@@ -299,4 +300,34 @@ test('audio Read can add print pages and previews proportional page credit', asy
   assert.equal(form.elements.pageTotal.readOnly, true);
   $('close-dialog').click(); w.document.querySelector('[data-action="finish"]').click(); await until(() => $('book-list').querySelector('button')); $('book-list').querySelector('button').click();
   assert.equal($('audio-pages-label').hidden, true);
+});
+
+test('shared 3D covers and percentage remain usable across saved list/grid views', async t => {
+  const ui = setup(async input => ({ body: input.action === 'list' ? { books: [{ ...existing, title: 'Audio example', format: 'AUDIO', cover: 'https://example.com/cover.jpg', start: input.state === 'unstarted' ? '' : existing.start }] } : { ok: true } }));
+  t.after(() => ui.dom.window.close());
+  const { $, w } = ui;
+  await until(() => $('book-list').querySelector('button'));
+  const grid = w.document.querySelector('[data-view="grid"]');
+  assert.equal($('book-list').querySelector('.card-percent').textContent, '12%');
+  assert.ok($('book-list').querySelector('.book-cover-box-side'));
+  assert.ok($('book-list').querySelector('.audiobook-badge'));
+  assert.equal($('book-list').querySelector('a'), null);
+  const img = $('book-list').querySelector('img'); img.dispatchEvent(new w.Event('error'));
+  assert.equal(img.hidden, true); assert.equal($('book-list').querySelector('.book-cover-fallback').hidden, false);
+  grid.click(); assert.equal(grid.getAttribute('aria-pressed'), 'true');
+  assert.equal($('book-list').classList.contains('grid-view'), true);
+  assert.equal(w.localStorage.getItem('reader-book-view'), 'grid');
+  $('filter').value = 'no match'; $('filter').dispatchEvent(new w.Event('input'));
+  assert.equal($('book-list').querySelectorAll('.book-card').length, 0);
+  for (const action of ['finish', 'start', 'read']) {
+    w.document.querySelector(`[data-action="${action}"]`).click();
+    await until(() => $('book-list').querySelector('button'));
+    assert.equal($('book-list').classList.contains('grid-view'), true);
+    assert.equal($('book-list').querySelector('.card-percent')?.textContent, action === 'start' ? undefined : '12%');
+    $('book-list').querySelector('button').click(); assert.equal($('book-dialog').open, true);
+    assert.ok($('modal-cover-container').querySelector('.book-cover-box-side'));
+    $('close-dialog').click();
+  }
+  w.document.querySelector('[data-view="list"]').click();
+  assert.equal($('book-list').classList.contains('grid-view'), false);
 });

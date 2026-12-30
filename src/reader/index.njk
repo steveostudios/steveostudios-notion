@@ -18,8 +18,10 @@ permalink: /reader/index.html
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/typography.css">
+  <link rel="stylesheet" href="/assets/css/book-cover.css">
   <link rel="stylesheet" href="/assets/reader/reader.css">
   <script defer src="/assets/reader/scanner.js"></script>
+  <script defer src="/assets/js/book-cover.js"></script>
   <script defer src="/assets/reader/reader.js"></script>
 </head>
 <body>
@@ -51,7 +53,7 @@ permalink: /reader/index.html
         <div id="lookup-results" class="book-list" hidden></div>
         <form id="new-form" class="paper editor" hidden>
           <h2>Book details</h2>
-          <div class="cover-preview"><img id="new-cover-preview" alt="Selected book cover" hidden></div>
+          <div id="new-cover-container" class="book-cover reader-cover" hidden></div>
           <label>Title<input name="title" required maxlength="500"></label>
           <label>Author(s)<input name="authors" required maxlength="500" placeholder="Separate authors with semicolons"></label>
           <label>Publisher(s)<input name="publishers" maxlength="500" placeholder="Separate publishers with semicolons"></label>
@@ -65,7 +67,7 @@ permalink: /reader/index.html
       </section>
       <section id="list-panel">
         <div class="list-toolbar"><label for="filter">Find a book</label><button id="refresh" class="quiet">Refresh</button></div><input id="filter" type="search" placeholder="Filter by title or author" autocomplete="off">
-        <p class="hint" id="list-count"></p><div id="book-list" class="book-list"></div>
+        <div class="view-toolbar"><p class="hint" id="list-count"></p><div class="view-options" role="group" aria-label="Book view"><button type="button" data-view="list" aria-pressed="true">List</button><button type="button" data-view="grid" aria-pressed="false">Grid</button></div></div><div id="book-list" class="book-list"></div>
       </section>
     </section>
   </main>
@@ -73,8 +75,7 @@ permalink: /reader/index.html
     <form id="update-form" class="editor">
       <div class="dialog-top"><h2 id="dialog-action">Reading progress</h2><button type="button" id="close-dialog" class="quiet" aria-label="Close book">✕</button></div>
       <div class="modal-book">
-        <img id="book-cover" class="modal-cover" alt="" referrerpolicy="no-referrer" hidden>
-        <span id="book-cover-fallback" class="modal-cover cover blank" aria-hidden="true">▥</span>
+        <div id="modal-cover-container" class="book-cover reader-cover"></div>
         <div><h3 id="book-title"></h3><p id="book-author" class="hint"></p></div>
       </div>
       <div class="modal-progress">

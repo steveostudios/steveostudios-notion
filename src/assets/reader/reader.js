@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const state = { action: 'read', books: [], selected: null, saving: false, load: 0, lookup: 0, scanner: null, cameraGeneration: 0 };
+  const state = { action: 'read', view: 'list', books: [], selected: null, saving: false, load: 0, lookup: 0, scanner: null, cameraGeneration: 0 };
   function notice(message, error = false) { $('notice').textContent = message; $('notice').classList.toggle('error', error); $('notice').hidden = !message; }
   function loggedIn(value) {
     $('login-panel').hidden = value; $('library-panel').hidden = !value; $('logout').hidden = !value;
@@ -45,18 +45,22 @@
     return Number(value);
   }
   function element(tag, className, text) { const e = document.createElement(tag); if (className) e.className = className; if (text != null) e.textContent = text; return e; }
+  function renderCover(container, book, options = {}) {
+    container.style.setProperty('--sideWidth', `${BookCover.sideWidth(book.pageTotal ?? (book.format === 'AUDIO' ? null : book.total))}px`);
+    container.innerHTML = BookCover.box(book, options);
+    const img = container.querySelector('img');
+    img.addEventListener('error', () => { img.hidden = true; container.querySelector('.book-cover-fallback').hidden = false; }, { once: true });
+  }
   function card(book, onClick, detail) {
     const button = element('button', 'book-card'); button.type = 'button';
-    if (book.cover) {
-      const img = element('img', 'cover'); img.src = book.cover; img.alt = ''; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer'; img.addEventListener('error', () => { img.replaceWith(element('span', 'cover blank', '▥')); }, { once: true }); button.append(img);
-    } else button.append(element('span', 'cover blank', '▥'));
+    const cover = element('div', 'book-cover reader-cover'); renderCover(cover, book); button.append(cover);
     const info = element('div', 'book-info'); info.append(element('h3', '', book.title), element('p', '', Array.isArray(book.authors) ? book.authors.join(', ') : book.authors));
     info.append(element('p', '', detail));
-    if (book.start && book.total > 0) { const progress = element('progress'); progress.max = book.total; progress.value = book.position; progress.setAttribute('aria-label', 'Reading progress'); info.append(progress); }
+    if (book.start && book.total > 0) { const percent = Math.round(Math.min(100, Math.max(0, book.position / book.total * 100))); info.append(element('p', 'card-percent', `${percent}%`)); const progress = element('progress'); progress.max = book.total; progress.value = book.position; progress.setAttribute('aria-label', 'Reading progress'); progress.setAttribute('aria-valuetext', `${percent}%`); info.append(progress); } else if (book.start) info.append(element('p', 'card-percent', '—%'));
     button.append(info, element('span', 'arrow', '→')); button.addEventListener('click', onClick); return button;
   }
   function renderList() {
-    const list = $('book-list'); list.replaceChildren();
+    const list = $('book-list'); list.replaceChildren(); list.classList.toggle('grid-view', state.view === 'grid');
     const term = $('filter').value.toLowerCase();
     const books = state.books.filter(b => `${b.title} ${b.authors.join(' ')}`.toLowerCase().includes(term));
     $('list-count').textContent = `${books.length} ${books.length === 1 ? 'book' : 'books'}`;
@@ -85,8 +89,9 @@
     else await loadBooks();
   }
   function updatePreview() {
-    const form = $('new-form'); const img = $('new-cover-preview'); const url = form.elements.cover.value;
-    img.hidden = !url; if (url.startsWith('https://')) { img.src = url; img.referrerPolicy = 'no-referrer'; } else img.hidden = true;
+    const form = $('new-form'); const container = $('new-cover-container');
+    container.hidden = !form.elements.cover.value;
+    renderCover(container, { cover: form.elements.cover.value, title: form.elements.title.value, format: form.elements.format.value, pageTotal: form.elements.total.value }, { imageId: 'new-cover-preview' });
     $('new-minutes-label').hidden = form.elements.format.value !== 'AUDIO';
   }
   function saveDraft() {
@@ -105,7 +110,7 @@
     state.lookup++;
     $('lookup-results').replaceChildren(); $('lookup-results').hidden = true;
     $('new-form').hidden = true; $('new-form').reset();
-    $('new-cover-preview').hidden = true; $('new-cover-preview').removeAttribute('src');
+    $('new-cover-container').hidden = true; $('new-cover-container').replaceChildren();
     try { localStorage.removeItem('reader-new-draft'); } catch {}
     const button = $('lookup-form').querySelector('[type="submit"]'); button.disabled = false; button.textContent = 'Find book';
     return state.lookup;
@@ -197,8 +202,7 @@
     const action = state.action; const audio = book.format === 'AUDIO';
     $('book-title').textContent = book.title; $('book-author').textContent = book.authors.join(', ');
     $('dialog-action').textContent = { start: 'Start reading', read: 'Reading progress', finish: 'Finish book' }[action];
-    const cover = $('book-cover'); cover.hidden = !book.cover; $('book-cover-fallback').hidden = Boolean(book.cover);
-    if (book.cover) cover.src = book.cover; else cover.removeAttribute('src');
+    renderCover($('modal-cover-container'), book, { imageId: 'book-cover', fallbackId: 'book-cover-fallback' });
     form.elements.date.value = today(); form.elements.position.value = book.position; form.elements.total.value = book.total ?? '';
     $('date-label').hidden = action === 'read'; form.elements.date.required = action !== 'read';
     $('position-label').hidden = action === 'finish'; form.elements.position.required = action !== 'finish';
@@ -238,10 +242,18 @@
   document.querySelectorAll('[data-action]').forEach(b => b.addEventListener('click', () => navigate(b.dataset.action)));
   $('refresh').addEventListener('click', () => { notice(''); loadBooks(); });
   $('filter').addEventListener('input', renderList);
+  function setView(view) {
+    state.view = view === 'grid' ? 'grid' : 'list';
+    document.querySelectorAll('[data-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === state.view)));
+    $('book-list').classList.toggle('grid-view', state.view === 'grid');
+  }
+  try { setView(localStorage.getItem('reader-book-view')); } catch {}
+  document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => {
+    setView(button.dataset.view); try { localStorage.setItem('reader-book-view', state.view); } catch {}
+  }));
   $('lookup-form').addEventListener('submit', e => { e.preventDefault(); runLookup(); });
   $('manual').addEventListener('click', () => { if (!state.saving) { clearNew(); notice(''); editNew(); } });
   $('new-form').addEventListener('input', () => { updatePreview(); saveDraft(); });
-  $('new-cover-preview').addEventListener('error', () => { $('new-cover-preview').hidden = true; });
   $('scan').addEventListener('click', startScanner); $('stop-scan').addEventListener('click', stopScanner);
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopScanner(); });
   $('barcode-photo').addEventListener('change', async event => {
@@ -274,7 +286,6 @@
     $('update-form').elements.position.value = ''; progressModeChanged();
     $('update-form').elements.position.focus();
   });
-  $('book-cover').addEventListener('error', () => { $('book-cover').hidden = true; $('book-cover-fallback').hidden = false; });
   $('close-dialog').addEventListener('click', () => { if (!state.saving) $('book-dialog').close(); });
   let backdropPress = false;
   const outsideDialog = event => { const r = $('book-dialog').getBoundingClientRect(); return event.target === $('book-dialog') && (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom); };

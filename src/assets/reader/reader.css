@@ -174,3 +174,21 @@ input[readonly] { background: var(--trim); border-color: transparent; color: var
 
 .position-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
 .position-grid > label { min-width: 0; }
+
+.reader-cover { --cover-width: 60px; --cover-height: 90px; --spine-scale: .5; flex-shrink: 0; margin: 5px 8px 10px 2px; }
+.reader-cover .audiobook-badge { width: 22px; height: 22px; top: 3px; right: 3px; }
+.reader-cover .audiobook-badge svg { width: 15px; height: 15px; }
+#modal-cover-container, #new-cover-container { --cover-width: 80px; --cover-height: 120px; }
+.book-card:hover .book-cover-box, .book-card:focus-visible .book-cover-box { transform: rotateY(0deg); }
+.view-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.view-toolbar #list-count { margin: 0; }
+.view-options { display: flex; gap: 4px; flex-shrink: 0; }
+.view-options button { padding: 8px 12px; min-height: 44px; font-size: .75rem; background: transparent; border-color: var(--trim); }
+.view-options button[aria-pressed="true"] { background: var(--primary-color); border-color: var(--primary-color); }
+.book-info .card-percent { font-weight: 700; color: var(--black); }
+.book-list.grid-view { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); align-items: stretch; }
+.grid-view .book-card { flex-direction: column; align-items: stretch; gap: 12px; padding: 18px 12px; }
+.grid-view .reader-cover { --cover-width: 90px; --cover-height: 135px; align-self: center; }
+.grid-view .book-info { width: 100%; }
+.grid-view .arrow { display: none; }
+.grid-view .empty { grid-column: 1 / -1; }
