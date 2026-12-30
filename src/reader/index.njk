@@ -16,13 +16,13 @@ permalink: /reader/index.html
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/tokens.css">
-  <link rel="stylesheet" href="/assets/css/typography.css">
-  <link rel="stylesheet" href="/assets/css/book-cover.css">
-  <link rel="stylesheet" href="/assets/reader/reader.css">
-  <script defer src="/assets/reader/scanner.js"></script>
-  <script defer src="/assets/js/book-cover.js"></script>
-  <script defer src="/assets/reader/reader.js"></script>
+  <link rel="stylesheet" href="{{ '/assets/css/tokens.css' | readerAsset }}">
+  <link rel="stylesheet" href="{{ '/assets/css/typography.css' | readerAsset }}">
+  <link rel="stylesheet" href="{{ '/assets/css/book-cover.css' | readerAsset }}">
+  <link rel="stylesheet" href="{{ '/assets/reader/reader.css' | readerAsset }}">
+  <script defer src="{{ '/assets/reader/scanner.js' | readerAsset }}"></script>
+  <script defer src="{{ '/assets/js/book-cover.js' | readerAsset }}"></script>
+  <script defer src="{{ '/assets/reader/reader.js' | readerAsset }}"></script>
 </head>
 <body>
   <main class="shell">

@@ -7,6 +7,9 @@ const { numToOrdinal, numWithDelimiter } = require("./src/utils/filters/numbers.
 dotenv.config();
 
 module.exports = function (eleventyConfig) {
+  const { versions, copies } = require("./lib/reader/assets").readerAssets();
+  eleventyConfig.addPassthroughCopy(copies);
+  eleventyConfig.addFilter("readerAsset", url => versions[url] || url);
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy({ "node_modules/@zxing/browser/umd/zxing-browser.min.js": "assets/reader/scanner.js" });
   eleventyConfig.addPassthroughCopy("src/reader/manifest.webmanifest");
