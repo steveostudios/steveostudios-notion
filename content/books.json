@@ -1,7 +1,7 @@
 [
   {
     "id": "445aec2d-56b7-813b-830d-c2580023dd3e",
-    "lastEditedTime": "2026-12-30T23:05:00.000Z",
+    "lastEditedTime": "2026-12-31T16:54:00.000Z",
     "title": "Thinking Machine",
     "subtitle": "",
     "slug": "thinking-machine",
@@ -14,14 +14,14 @@
     ],
     "publishers": [],
     "pageTotal": 272,
-    "pagesRead": 252,
+    "pagesRead": 272,
     "minutesTotal": 617,
-    "miniutesRead": 572,
-    "progress": 0.927066450567,
+    "miniutesRead": 617,
+    "progress": 1,
     "format": "AUDIO",
     "dateStart": "2026-12-26",
-    "dateFinish": null,
-    "stars": null,
+    "dateFinish": "2026-12-31",
+    "stars": 4,
     "asin": "",
     "isbn": "9780593832691",
     "url": null,
@@ -375,7 +375,7 @@
   },
   {
     "id": "445aec2d-56b7-814a-8ed9-d6541901ca68",
-    "lastEditedTime": "2026-12-30T23:05:00.000Z",
+    "lastEditedTime": "2026-12-31T19:03:00.000Z",
     "title": "A Visit from the Goon Squad",
     "subtitle": "",
     "slug": "a-visit-from-the-goon-squad",
@@ -388,10 +388,10 @@
     ],
     "publishers": [],
     "pageTotal": 340,
-    "pagesRead": 10,
+    "pagesRead": 18,
     "minutesTotal": null,
     "miniutesRead": null,
-    "progress": 0.029411764706,
+    "progress": 0.052941176471,
     "format": "PAPERBACK",
     "dateStart": "2026-12-30",
     "dateFinish": null,
@@ -1278,6 +1278,50 @@
     "content": ""
   },
   {
+    "id": "34faec2d-56b7-809a-b230-dc3c2a2b2be6",
+    "lastEditedTime": "2026-12-31T16:54:00.000Z",
+    "title": "Scrolling Ourselves to Death",
+    "subtitle": "Reclaiming Life in a Digital Age",
+    "slug": "scrolling-ourselves-to-death",
+    "authors": [
+      {
+        "id": "93db31cb-08a9-461d-850a-d37eae4209d0",
+        "name": "Brett McCracken",
+        "color": "yellow"
+      },
+      {
+        "id": "a19a69fb-62bf-4fb7-985b-9b1e060699d8",
+        "name": "Ivan Mesa",
+        "color": "default"
+      }
+    ],
+    "publishers": [
+      {
+        "id": "XmQF",
+        "name": "Crossway",
+        "color": "orange"
+      }
+    ],
+    "pageTotal": 243,
+    "pagesRead": 243,
+    "minutesTotal": null,
+    "miniutesRead": null,
+    "progress": 1,
+    "format": "PAPERBACK",
+    "dateStart": "2026-11-24",
+    "dateFinish": "2026-12-31",
+    "stars": 5,
+    "asin": "",
+    "isbn": "9781433599446",
+    "url": null,
+    "coverImage": {
+      "large": "/assets/img/notion/34faec2d-56b7-809a-b230-dc3c2a2b2be6-large-260w.jpeg"
+    },
+    "fiction": false,
+    "own": true,
+    "content": ""
+  },
+  {
     "id": "387aec2d-56b7-8019-886a-ed490fd48aaa",
     "lastEditedTime": "2026-12-22T15:12:00.000Z",
     "title": "A Shepherd Looks at Psalm 23",
@@ -1406,38 +1450,6 @@
     "content": ""
   },
   {
-    "id": "34faec2d-56b7-81b3-935b-ecbc404a3f2d",
-    "lastEditedTime": "2026-08-28T02:13:00.000Z",
-    "title": "Everyday Revolutionary",
-    "subtitle": "How to Transcend the Culture War and Transform the World",
-    "slug": "everyday-revolutionary",
-    "authors": [
-      {
-        "id": "e4fca4b7-5f22-40c1-9706-c56ebca28edc",
-        "name": "J. D. Greear",
-        "color": "pink"
-      }
-    ],
-    "pageTotal": 256,
-    "pagesRead": 256,
-    "minutesTotal": null,
-    "miniutesRead": null,
-    "progress": 1,
-    "format": "PAPERBACK",
-    "dateStart": "2026-08-17",
-    "dateFinish": "2026-08-27",
-    "stars": 5,
-    "asin": "",
-    "isbn": "",
-    "url": null,
-    "coverImage": {
-      "large": "/assets/img/notion/34faec2d-56b7-81b3-935b-ecbc404a3f2d-large-260w.jpeg"
-    },
-    "fiction": false,
-    "own": true,
-    "content": ""
-  },
-  {
     "id": "39aaec2d-56b7-81ad-8848-d463182248bb",
     "lastEditedTime": "2026-08-14T17:39:00.000Z",
     "title": "Do Hard Things",
@@ -1504,6 +1516,38 @@
     },
     "fiction": false,
     "own": false,
+    "content": ""
+  },
+  {
+    "id": "34faec2d-56b7-81b3-935b-ecbc404a3f2d",
+    "lastEditedTime": "2026-08-28T02:13:00.000Z",
+    "title": "Everyday Revolutionary",
+    "subtitle": "How to Transcend the Culture War and Transform the World",
+    "slug": "everyday-revolutionary",
+    "authors": [
+      {
+        "id": "e4fca4b7-5f22-40c1-9706-c56ebca28edc",
+        "name": "J. D. Greear",
+        "color": "pink"
+      }
+    ],
+    "pageTotal": 256,
+    "pagesRead": 256,
+    "minutesTotal": null,
+    "miniutesRead": null,
+    "progress": 1,
+    "format": "PAPERBACK",
+    "dateStart": "2026-08-17",
+    "dateFinish": "2026-08-27",
+    "stars": 5,
+    "asin": "",
+    "isbn": "",
+    "url": null,
+    "coverImage": {
+      "large": "/assets/img/notion/34faec2d-56b7-81b3-935b-ecbc404a3f2d-large-260w.jpeg"
+    },
+    "fiction": false,
+    "own": true,
     "content": ""
   },
   {
@@ -1602,38 +1646,6 @@
     "url": null,
     "coverImage": {
       "large": "/assets/img/notion/387aec2d-56b7-811f-a20e-d7eeae7369d1-large-260w.jpeg"
-    },
-    "fiction": false,
-    "own": false,
-    "content": ""
-  },
-  {
-    "id": "2d5aec2d-56b7-814f-9175-e463e3ca6a8f",
-    "lastEditedTime": "2026-07-17T14:31:00.000Z",
-    "title": "Beloved",
-    "subtitle": "",
-    "slug": "beloved",
-    "authors": [
-      {
-        "id": "dpxv",
-        "name": "Francis Chan",
-        "color": "red"
-      }
-    ],
-    "pageTotal": 160,
-    "pagesRead": 160,
-    "minutesTotal": null,
-    "miniutesRead": null,
-    "progress": 1,
-    "format": "HARDCOVER",
-    "dateStart": "2026-07-08T04:00:00.000+00:00",
-    "dateFinish": "2026-07-17T04:00:00.000+00:00",
-    "stars": 4,
-    "asin": "",
-    "isbn": "",
-    "url": null,
-    "coverImage": {
-      "large": "/assets/img/notion/2d5aec2d-56b7-814f-9175-e463e3ca6a8f-large-260w.jpeg"
     },
     "fiction": false,
     "own": false,
@@ -2183,146 +2195,6 @@
     "content": ""
   },
   {
-    "id": "345aec2d-56b7-80ef-8e66-c8ae178b4813",
-    "lastEditedTime": "2026-04-18T14:09:00.000Z",
-    "title": "The Call of the Wild",
-    "subtitle": "",
-    "slug": "the-call-of-the-wild",
-    "authors": [
-      {
-        "id": "d77951c2-36c1-4a46-b5dc-f72c6cdf1b5e",
-        "name": "Jack London",
-        "color": "purple"
-      }
-    ],
-    "pageTotal": 75,
-    "pagesRead": null,
-    "minutesTotal": 90,
-    "miniutesRead": 6090,
-    "progress": 67.666666666667,
-    "format": "AUDIO",
-    "dateStart": "2026-04-16",
-    "dateFinish": "2026-04-18",
-    "stars": 4,
-    "asin": "B072C7QKRY",
-    "isbn": "",
-    "url": null,
-    "coverImage": {
-      "large": "/assets/img/notion/345aec2d-56b7-80ef-8e66-c8ae178b4813-large-260w.jpeg"
-    },
-    "fiction": true,
-    "own": false,
-    "content": ""
-  },
-  {
-    "id": "33daec2d-56b7-8026-a6f7-cb11fbdfcda7",
-    "lastEditedTime": "2026-06-15T15:38:00.000Z",
-    "title": "Alcatraz vs the Evil Librarians",
-    "subtitle": "",
-    "slug": "alcatraz-vs-the-evil-librarians",
-    "authors": [
-      {
-        "id": "7e4333c1-405f-412b-a8a0-e6b5ba903929",
-        "name": "Brandon Sanderson",
-        "color": "yellow"
-      }
-    ],
-    "pageTotal": 308,
-    "pagesRead": null,
-    "minutesTotal": 334,
-    "miniutesRead": 334,
-    "progress": 1,
-    "format": "AUDIO",
-    "dateStart": "2026-04-09",
-    "dateFinish": "2026-04-11",
-    "stars": 4,
-    "asin": "",
-    "isbn": "",
-    "url": null,
-    "coverImage": {
-      "large": "/assets/img/notion/33daec2d-56b7-8026-a6f7-cb11fbdfcda7-large-260w.jpeg"
-    },
-    "fiction": true,
-    "own": false,
-    "content": ""
-  },
-  {
-    "id": "373aec2d-56b7-80b4-a1d5-c913aac15328",
-    "lastEditedTime": "2026-06-02T19:15:00.000Z",
-    "title": "My Last Breath",
-    "subtitle": "",
-    "slug": "my-last-breath",
-    "authors": [
-      {
-        "id": "58ff4563-6aaf-495d-8e75-8d8a3d9f499f",
-        "name": "Matthew D. Dovel",
-        "color": "blue"
-      }
-    ],
-    "pageTotal": 152,
-    "pagesRead": 152,
-    "minutesTotal": null,
-    "miniutesRead": null,
-    "progress": 1,
-    "format": "PAPERBACK",
-    "dateStart": "2003-02-01",
-    "dateFinish": "2003-03-01",
-    "stars": 4,
-    "asin": "",
-    "isbn": "",
-    "url": null,
-    "coverImage": {
-      "large": "/assets/img/notion/373aec2d-56b7-80b4-a1d5-c913aac15328-large-260w.jpeg"
-    },
-    "fiction": false,
-    "own": false,
-    "content": ""
-  },
-  {
-    "id": "34faec2d-56b7-809a-b230-dc3c2a2b2be6",
-    "lastEditedTime": "2026-12-30T23:04:00.000Z",
-    "title": "Scrolling Ourselves to Death",
-    "subtitle": "Reclaiming Life in a Digital Age",
-    "slug": "scrolling-ourselves-to-death",
-    "authors": [
-      {
-        "id": "93db31cb-08a9-461d-850a-d37eae4209d0",
-        "name": "Brett McCracken",
-        "color": "yellow"
-      },
-      {
-        "id": "a19a69fb-62bf-4fb7-985b-9b1e060699d8",
-        "name": "Ivan Mesa",
-        "color": "default"
-      }
-    ],
-    "publishers": [
-      {
-        "id": "XmQF",
-        "name": "Crossway",
-        "color": "orange"
-      }
-    ],
-    "pageTotal": 243,
-    "pagesRead": 205,
-    "minutesTotal": null,
-    "miniutesRead": null,
-    "progress": 0.843621399177,
-    "format": "PAPERBACK",
-    "dateStart": "2026-11-24",
-    "dateFinish": null,
-    "stars": null,
-    "asin": "",
-    "isbn": "9781433599446",
-    "url": null,
-    "coverImage": {
-      "large": "/assets/img/notion/34faec2d-56b7-809a-b230-dc3c2a2b2be6-large-260w.jpeg"
-    },
-    "fiction": false,
-    "own": true,
-    "content": ""
-  },
-  {
     "id": "34baec2d-56b7-8104-a00d-dcc2e334095f",
     "lastEditedTime": "2026-05-01T17:41:00.000Z",
     "title": "Permanent Record",
@@ -2351,6 +2223,38 @@
       "large": "/assets/img/notion/34baec2d-56b7-8104-a00d-dcc2e334095f-large-260w.jpeg"
     },
     "fiction": false,
+    "own": false,
+    "content": ""
+  },
+  {
+    "id": "345aec2d-56b7-80ef-8e66-c8ae178b4813",
+    "lastEditedTime": "2026-04-18T14:09:00.000Z",
+    "title": "The Call of the Wild",
+    "subtitle": "",
+    "slug": "the-call-of-the-wild",
+    "authors": [
+      {
+        "id": "d77951c2-36c1-4a46-b5dc-f72c6cdf1b5e",
+        "name": "Jack London",
+        "color": "purple"
+      }
+    ],
+    "pageTotal": 75,
+    "pagesRead": null,
+    "minutesTotal": 90,
+    "miniutesRead": 6090,
+    "progress": 67.666666666667,
+    "format": "AUDIO",
+    "dateStart": "2026-04-16",
+    "dateFinish": "2026-04-18",
+    "stars": 4,
+    "asin": "B072C7QKRY",
+    "isbn": "",
+    "url": null,
+    "coverImage": {
+      "large": "/assets/img/notion/345aec2d-56b7-80ef-8e66-c8ae178b4813-large-260w.jpeg"
+    },
+    "fiction": true,
     "own": false,
     "content": ""
   },
@@ -2387,6 +2291,102 @@
     "content": ""
   },
   {
+    "id": "33daec2d-56b7-8026-a6f7-cb11fbdfcda7",
+    "lastEditedTime": "2026-06-15T15:38:00.000Z",
+    "title": "Alcatraz vs the Evil Librarians",
+    "subtitle": "",
+    "slug": "alcatraz-vs-the-evil-librarians",
+    "authors": [
+      {
+        "id": "7e4333c1-405f-412b-a8a0-e6b5ba903929",
+        "name": "Brandon Sanderson",
+        "color": "yellow"
+      }
+    ],
+    "pageTotal": 308,
+    "pagesRead": null,
+    "minutesTotal": 334,
+    "miniutesRead": 334,
+    "progress": 1,
+    "format": "AUDIO",
+    "dateStart": "2026-04-09",
+    "dateFinish": "2026-04-11",
+    "stars": 4,
+    "asin": "",
+    "isbn": "",
+    "url": null,
+    "coverImage": {
+      "large": "/assets/img/notion/33daec2d-56b7-8026-a6f7-cb11fbdfcda7-large-260w.jpeg"
+    },
+    "fiction": true,
+    "own": false,
+    "content": ""
+  },
+  {
+    "id": "334aec2d-56b7-81f2-aa91-cfdfd3d6c531",
+    "lastEditedTime": "2026-04-11T02:14:00.000Z",
+    "title": "Small and the Mighty",
+    "subtitle": "Twelve Unsung Americans Who Changed the Course of History",
+    "slug": "small-and-the-mighty",
+    "authors": [
+      {
+        "id": "bcbd6a21-561b-4516-bd1f-3adf75fcfbc0",
+        "name": "Sharon McMahon",
+        "color": "default"
+      }
+    ],
+    "pageTotal": 320,
+    "pagesRead": 320,
+    "minutesTotal": null,
+    "miniutesRead": null,
+    "progress": 1,
+    "format": "HARDCOVER",
+    "dateStart": "2026-03-25T04:00:00.000+00:00",
+    "dateFinish": "2026-04-10",
+    "stars": 5,
+    "asin": "",
+    "isbn": "",
+    "url": null,
+    "coverImage": {
+      "large": "/assets/img/notion/334aec2d-56b7-81f2-aa91-cfdfd3d6c531-large-260w.jpeg"
+    },
+    "fiction": false,
+    "own": false,
+    "content": ""
+  },
+  {
+    "id": "373aec2d-56b7-80b4-a1d5-c913aac15328",
+    "lastEditedTime": "2026-06-02T19:15:00.000Z",
+    "title": "My Last Breath",
+    "subtitle": "",
+    "slug": "my-last-breath",
+    "authors": [
+      {
+        "id": "58ff4563-6aaf-495d-8e75-8d8a3d9f499f",
+        "name": "Matthew D. Dovel",
+        "color": "blue"
+      }
+    ],
+    "pageTotal": 152,
+    "pagesRead": 152,
+    "minutesTotal": null,
+    "miniutesRead": null,
+    "progress": 1,
+    "format": "PAPERBACK",
+    "dateStart": "2003-02-01",
+    "dateFinish": "2003-03-01",
+    "stars": 4,
+    "asin": "",
+    "isbn": "",
+    "url": null,
+    "coverImage": {
+      "large": "/assets/img/notion/373aec2d-56b7-80b4-a1d5-c913aac15328-large-260w.jpeg"
+    },
+    "fiction": false,
+    "own": false,
+    "content": ""
+  },
+  {
     "id": "336aec2d-56b7-81f1-b27a-e39b6cfa2fc8",
     "lastEditedTime": "2026-04-02T11:57:00.000Z",
     "title": "Searching for Enough",
@@ -2413,6 +2413,38 @@
     "url": null,
     "coverImage": {
       "large": "/assets/img/notion/336aec2d-56b7-81f1-b27a-e39b6cfa2fc8-large-260w.jpeg"
+    },
+    "fiction": false,
+    "own": false,
+    "content": ""
+  },
+  {
+    "id": "2d5aec2d-56b7-814f-9175-e463e3ca6a8f",
+    "lastEditedTime": "2026-07-17T14:31:00.000Z",
+    "title": "Beloved",
+    "subtitle": "",
+    "slug": "beloved",
+    "authors": [
+      {
+        "id": "dpxv",
+        "name": "Francis Chan",
+        "color": "red"
+      }
+    ],
+    "pageTotal": 160,
+    "pagesRead": 160,
+    "minutesTotal": null,
+    "miniutesRead": null,
+    "progress": 1,
+    "format": "HARDCOVER",
+    "dateStart": "2026-07-08T04:00:00.000+00:00",
+    "dateFinish": "2026-07-17T04:00:00.000+00:00",
+    "stars": 4,
+    "asin": "",
+    "isbn": "",
+    "url": null,
+    "coverImage": {
+      "large": "/assets/img/notion/2d5aec2d-56b7-814f-9175-e463e3ca6a8f-large-260w.jpeg"
     },
     "fiction": false,
     "own": false,
@@ -2554,38 +2586,6 @@
     },
     "fiction": false,
     "own": true,
-    "content": ""
-  },
-  {
-    "id": "334aec2d-56b7-81f2-aa91-cfdfd3d6c531",
-    "lastEditedTime": "2026-04-11T02:14:00.000Z",
-    "title": "Small and the Mighty",
-    "subtitle": "Twelve Unsung Americans Who Changed the Course of History",
-    "slug": "small-and-the-mighty",
-    "authors": [
-      {
-        "id": "bcbd6a21-561b-4516-bd1f-3adf75fcfbc0",
-        "name": "Sharon McMahon",
-        "color": "default"
-      }
-    ],
-    "pageTotal": 320,
-    "pagesRead": 320,
-    "minutesTotal": null,
-    "miniutesRead": null,
-    "progress": 1,
-    "format": "HARDCOVER",
-    "dateStart": "2026-03-25T04:00:00.000+00:00",
-    "dateFinish": "2026-04-10",
-    "stars": 5,
-    "asin": "",
-    "isbn": "",
-    "url": null,
-    "coverImage": {
-      "large": "/assets/img/notion/334aec2d-56b7-81f2-aa91-cfdfd3d6c531-large-260w.jpeg"
-    },
-    "fiction": false,
-    "own": false,
     "content": ""
   },
   {

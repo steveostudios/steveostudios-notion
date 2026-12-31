@@ -1196,7 +1196,7 @@
     },
     {
       "id": "353aec2d-56b7-81b8-aa6f-df6b0ded60b3",
-      "lastEditedTime": "2026-12-15T00:00:00.000Z",
+      "lastEditedTime": "2026-12-31T19:14:00.000Z",
       "title": "Thor: Love and Thunder",
       "slug": "thor-love-and-thunder",
       "imdbRating": "6.2",
@@ -1221,12 +1221,12 @@
         "Lauren": {
           "watched": "12-11-26",
           "watchedISO": "2026-12-11",
-          "rating": ""
+          "rating": "4.8"
         },
         "Steve": {
           "watched": "12-11-26",
           "watchedISO": "2026-12-11",
-          "rating": ""
+          "rating": "6"
         },
         "Oliver": {
           "watched": "12-11-26",
@@ -1234,11 +1234,11 @@
           "rating": "8"
         }
       },
-      "familyScore": "7.3"
+      "familyScore": "6.5"
     },
     {
       "id": "353aec2d-56b7-81e7-8dff-f2415531bd3e",
-      "lastEditedTime": "2026-12-15T00:00:00.000Z",
+      "lastEditedTime": "2026-12-31T19:14:00.000Z",
       "title": "Black Panther: Wakanda Forever",
       "slug": "black-panther-wakanda-forever",
       "imdbRating": "6.6",
@@ -1263,24 +1263,24 @@
         "Lauren": {
           "watched": "12-14-26",
           "watchedISO": "2026-12-14",
-          "rating": ""
+          "rating": "6.8"
         },
         "Steve": {
           "watched": "12-14-26",
           "watchedISO": "2026-12-14",
-          "rating": ""
+          "rating": "5.9"
         },
         "Oliver": {
           "watched": "12-14-26",
           "watchedISO": "2026-12-14",
-          "rating": ""
+          "rating": "6.7"
         }
       },
-      "familyScore": null
+      "familyScore": "6.5"
     },
     {
       "id": "353aec2d-56b7-8120-b7e4-f43604588013",
-      "lastEditedTime": "2026-08-21T20:12:00.000Z",
+      "lastEditedTime": "2026-12-31T19:14:00.000Z",
       "title": "Ant-Man and the Wasp: Quantumania",
       "slug": "ant-man-and-the-wasp-quantumania",
       "imdbRating": "6.0",
@@ -1293,36 +1293,36 @@
       "order": 31,
       "reviews": {
         "Elliot": {
-          "watched": "",
-          "watchedISO": "",
-          "rating": ""
+          "watched": "12-17-26",
+          "watchedISO": "2026-12-17",
+          "rating": "8.5"
         },
         "Levi": {
-          "watched": "",
-          "watchedISO": "",
-          "rating": ""
+          "watched": "12-17-26",
+          "watchedISO": "2026-12-17",
+          "rating": "6.7"
         },
         "Lauren": {
-          "watched": "",
-          "watchedISO": "",
-          "rating": ""
+          "watched": "12-17-26",
+          "watchedISO": "2026-12-17",
+          "rating": "4.7"
         },
         "Steve": {
-          "watched": "",
-          "watchedISO": "",
-          "rating": ""
+          "watched": "12-17-26",
+          "watchedISO": "2026-12-17",
+          "rating": "5.7"
         },
         "Oliver": {
-          "watched": "",
-          "watchedISO": "",
-          "rating": ""
+          "watched": "12-17-26",
+          "watchedISO": "2026-12-17",
+          "rating": "9.2"
         }
       },
-      "familyScore": null
+      "familyScore": "7"
     },
     {
       "id": "353aec2d-56b7-810f-9d7f-ec284c8a39af",
-      "lastEditedTime": "2026-08-21T20:12:00.000Z",
+      "lastEditedTime": "2026-12-31T19:09:00.000Z",
       "title": "Guardians of the Galaxy Vol. 3",
       "slug": "guardians-of-the-galaxy-vol-3",
       "imdbRating": "7.9",
@@ -1335,36 +1335,36 @@
       "order": 32,
       "reviews": {
         "Elliot": {
-          "watched": "",
-          "watchedISO": "",
+          "watched": "12-18-26",
+          "watchedISO": "2026-12-18",
           "rating": ""
         },
         "Levi": {
-          "watched": "",
-          "watchedISO": "",
+          "watched": "12-18-26",
+          "watchedISO": "2026-12-18",
           "rating": ""
         },
         "Lauren": {
-          "watched": "",
-          "watchedISO": "",
+          "watched": "12-18-26",
+          "watchedISO": "2026-12-18",
           "rating": ""
         },
         "Steve": {
-          "watched": "",
-          "watchedISO": "",
-          "rating": ""
+          "watched": "12-18-26",
+          "watchedISO": "2026-12-18",
+          "rating": "7"
         },
         "Oliver": {
-          "watched": "",
-          "watchedISO": "",
-          "rating": ""
+          "watched": "12-18-26",
+          "watchedISO": "2026-12-18",
+          "rating": "5"
         }
       },
-      "familyScore": null
+      "familyScore": "6"
     },
     {
       "id": "353aec2d-56b7-81d7-8c1f-e92ba6a119a9",
-      "lastEditedTime": "2026-08-21T20:12:00.000Z",
+      "lastEditedTime": "2026-12-31T19:15:00.000Z",
       "title": "The Marvels",
       "slug": "the-marvels",
       "imdbRating": "5.6",
@@ -1377,36 +1377,36 @@
       "order": 33,
       "reviews": {
         "Elliot": {
-          "watched": "",
-          "watchedISO": "",
+          "watched": "12-30-26",
+          "watchedISO": "2026-12-30",
           "rating": ""
         },
         "Levi": {
-          "watched": "",
-          "watchedISO": "",
-          "rating": ""
+          "watched": "12-30-26",
+          "watchedISO": "2026-12-30",
+          "rating": "6.7"
         },
         "Lauren": {
-          "watched": "",
-          "watchedISO": "",
-          "rating": ""
+          "watched": "12-30-26",
+          "watchedISO": "2026-12-30",
+          "rating": "5.5"
         },
         "Steve": {
-          "watched": "",
-          "watchedISO": "",
-          "rating": ""
+          "watched": "12-30-26",
+          "watchedISO": "2026-12-30",
+          "rating": "5.5"
         },
         "Oliver": {
-          "watched": "",
-          "watchedISO": "",
-          "rating": ""
+          "watched": "12-30-26",
+          "watchedISO": "2026-12-30",
+          "rating": "6.8"
         }
       },
-      "familyScore": null
+      "familyScore": "6.1"
     },
     {
       "id": "353aec2d-56b7-810c-9c22-d2500481f8fc",
-      "lastEditedTime": "2026-08-21T20:12:00.000Z",
+      "lastEditedTime": "2026-12-31T14:25:00.000Z",
       "title": "Deadpool & Wolverine",
       "slug": "deadpool-wolverine",
       "imdbRating": "7.6",
@@ -1421,27 +1421,32 @@
         "Elliot": {
           "watched": "",
           "watchedISO": "",
-          "rating": ""
+          "rating": "",
+          "skipped": true
         },
         "Levi": {
           "watched": "",
           "watchedISO": "",
-          "rating": ""
+          "rating": "",
+          "skipped": true
         },
         "Lauren": {
           "watched": "",
           "watchedISO": "",
-          "rating": ""
+          "rating": "",
+          "skipped": true
         },
         "Steve": {
           "watched": "",
           "watchedISO": "",
-          "rating": ""
+          "rating": "",
+          "skipped": true
         },
         "Oliver": {
           "watched": "",
           "watchedISO": "",
-          "rating": ""
+          "rating": "",
+          "skipped": true
         }
       },
       "familyScore": null
@@ -1734,7 +1739,7 @@
       "title": "Captain America: Civil War",
       "rating": "8.7"
     },
-    "nextMovieSlug": "ant-man-and-the-wasp-quantumania",
-    "nextMovieTitle": "Ant-Man and the Wasp: Quantumania"
+    "nextMovieSlug": "captain-america-brave-new-world",
+    "nextMovieTitle": "Captain America: Brave New World"
   }
 }
